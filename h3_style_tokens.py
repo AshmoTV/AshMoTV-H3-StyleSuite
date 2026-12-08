@@ -19,7 +19,7 @@ import torch.nn.functional as F
 
 import comfy.utils
 
-LOG_PREFIX = "[AshMoTV-H3_StyleSuite | Style Tokens]"
+LOG_PREFIX = "[AshMoTV-H3-StyleSuite | Style Tokens]"
 CANVAS_MULTIPLE = 32   # Qwen3-VL: 16 px patches merged 2x2, one token per 32 px
 VISION_TAG = 0
 TEXT_TAG = 1

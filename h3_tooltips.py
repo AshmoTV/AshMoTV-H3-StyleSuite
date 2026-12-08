@@ -1,4 +1,4 @@
-"""Plain-language tooltips for every AshMoTV-H3_StyleSuite input and output.
+"""Plain-language tooltips for every AshMoTV-H3-StyleSuite input and output.
 
 TIPS is keyed by input name. "NodeId:name" overrides it for one node. apply_tips() fills them into a schema.
 """

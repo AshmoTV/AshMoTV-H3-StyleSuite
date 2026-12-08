@@ -14,7 +14,7 @@ import numpy as np
 import torch
 import torch.nn.functional as F
 
-LOG_PREFIX = "[AshMoTV-H3_StyleSuite | Style Swatch]"
+LOG_PREFIX = "[AshMoTV-H3-StyleSuite | Style Swatch]"
 CANVAS_MULTIPLE = 32
 
 

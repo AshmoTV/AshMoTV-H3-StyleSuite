@@ -1,12 +1,12 @@
-# AshMoTV-H3_StyleSuite — Complete Node & Parameter Appendix
+# AshMoTV-H3-StyleSuite — Complete Node & Parameter Appendix
 
-This appendix lists all **28 nodes** in **AshMoTV-H3_StyleSuite**, ordered from the **most important everyday nodes** down to **advanced overrides, tools, and experimental nodes**. Every dial is explained in plain, simple language with practical examples.
+This appendix lists all **28 nodes** in **AshMoTV-H3-StyleSuite**, ordered from the **most important everyday nodes** down to **advanced overrides, tools, and experimental nodes**. Every dial is explained in plain, simple language with practical examples.
 
 > **Backward Compatibility Note:** Legacy `V026` node IDs remain registered as hidden compatibility aliases so older workflows continue to load and run cleanly without missing-node errors.
 
 ---
 
-## Part 1: Core Nodes (`AshMoTV-H3_StyleSuite`)
+## Part 1: Core Nodes (`AshMoTV-H3-StyleSuite`)
 
 ### 1. `AshMoTV H3 Auto Style Director`
 **What it does:** Your all-in-one "smart assistant." Instead of setting 30–40 dials manually, you give it your style image (and optional source video) and it automatically picks the best settings for `AshMoTV H3 Shared Attention`, `AshMoTV H3 Style Tokens`, prompt wording, and output dimensions.
@@ -111,7 +111,7 @@ This appendix lists all **28 nodes** in **AshMoTV-H3_StyleSuite**, ordered from 
 
 ---
 
-## Part 2: Main Add-ons (`AshMoTV-H3_StyleSuite/add-ons`)
+## Part 2: Main Add-ons (`AshMoTV-H3-StyleSuite/add-ons`)
 
 ### 8. `AshMoTV H3 ST Add-on: Auto Caption (VLM)`
 **What it does:** Uses a small vision model (Qwen3-VL-4B, `type = krea2`) to look at your style image and write a clean, subject-free style description, then immediately unloads itself from VRAM.
@@ -190,7 +190,7 @@ This appendix lists all **28 nodes** in **AshMoTV-H3_StyleSuite**, ordered from 
 
 ---
 
-## Part 3: Advanced Overrides (`AshMoTV-H3_StyleSuite/advanced-overrides`)
+## Part 3: Advanced Overrides (`AshMoTV-H3-StyleSuite/advanced-overrides`)
 
 ### 14. `AshMoTV H3 SA Add-on: V2V / I2I Restyle`
 **What it does:** Controls how long H3 holds onto your source `<Video 1>` or `<Picture 1>` before letting the new art style take over completely.
@@ -248,7 +248,7 @@ This appendix lists all **28 nodes** in **AshMoTV-H3_StyleSuite**, ordered from 
 
 ---
 
-## Part 4: Tools (`AshMoTV-H3_StyleSuite/tools`)
+## Part 4: Tools (`AshMoTV-H3-StyleSuite/tools`)
 
 ### 20. `AshMoTV H3 Frame Hold (Animate on 2s/3s)`
 **What it does:** Steps a smooth 24 fps source video into classic animation/stop-motion cadence (`hold_every = 2` for 12 fps feel, `3` for 8 fps feel) while keeping the exact frame count so audio stays 100% in sync.
@@ -273,7 +273,7 @@ This appendix lists all **28 nodes** in **AshMoTV-H3_StyleSuite**, ordered from 
 
 ---
 
-## Part 5: Experimental (`AshMoTV-H3_StyleSuite/experimental`)
+## Part 5: Experimental (`AshMoTV-H3-StyleSuite/experimental`)
 
 *(Most users never need these—they are research/diagnostic add-ons for specialized edge cases.)*
 

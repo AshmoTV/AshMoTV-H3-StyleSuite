@@ -1,4 +1,4 @@
-"""Per-(block, head) Style-Purity calibration for MiniMax H3 (AshMoTV-H3_StyleSuite).
+"""Per-(block, head) Style-Purity calibration for MiniMax H3 (AshMoTV-H3-StyleSuite).
 
 Measures which individual attention heads inside MiniMax H3's DiT blocks specialize in:
   1. Rendering style (line art, brushwork, shading, gradients, palette) vs.
@@ -19,7 +19,7 @@ import numpy as np
 import torch
 import torch.nn.functional as F
 
-LOG_PREFIX = "[AshMoTV-H3_StyleSuite | Head Probe]"
+LOG_PREFIX = "[AshMoTV-H3-StyleSuite | Head Probe]"
 IMAGE_EXTS = (".png", ".jpg", ".jpeg", ".webp", ".bmp", ".tif", ".tiff")
 PROFILES_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "profiles")
 

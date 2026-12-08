@@ -1,4 +1,4 @@
-"""Automatic VLM style & craft captioning add-on for AshMoTV-H3_StyleSuite (MiniMax H3 Style Tokens).
+"""Automatic VLM style & craft captioning add-on for AshMoTV-H3-StyleSuite (MiniMax H3 Style Tokens).
 
 Key capabilities:
 - Removed Auto Medium Tag (H3) and `style_mediums.json` (modality-gap bias produced repetitive tags).
@@ -26,7 +26,7 @@ import torch.nn.functional as F
 import comfy.model_management
 import comfy.utils
 
-LOG_PREFIX = "[AshMoTV-H3_StyleSuite | Auto Style]"
+LOG_PREFIX = "[AshMoTV-H3-StyleSuite | Auto Style]"
 
 MERGE_MODES = (
     "auto (image + probe)",

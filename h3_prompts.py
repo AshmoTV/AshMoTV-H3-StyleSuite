@@ -1,4 +1,4 @@
-"""Unified prompt templates for MiniMax H3 pipelines (AshMoTV-H3_StyleSuite).
+"""Unified prompt templates for MiniMax H3 pipelines (AshMoTV-H3-StyleSuite).
 
 Removes the guesswork of how to phrase prompts across T2V, V2V Full Restyle, V2V VFX Material Reskin,
 V2V Relighting, Stop-Motion/Animation Style, H3-Image T2I/I2I, and Content-Head Identity Lock.
@@ -6,7 +6,7 @@ V2V Relighting, Stop-Motion/Animation Style, H3-Image T2I/I2I, and Content-Head 
 
 from __future__ import annotations
 
-LOG_PREFIX = "[AshMoTV-H3_StyleSuite | Prompt Builder]"
+LOG_PREFIX = "[AshMoTV-H3-StyleSuite | Prompt Builder]"
 
 PROMPT_MODES = (
     "V2V Full Restyle",

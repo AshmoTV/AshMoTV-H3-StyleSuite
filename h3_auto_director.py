@@ -1,4 +1,4 @@
-"""AshMoTV H3 Auto Style Director (AshMoTV-H3_StyleSuite): VLM-driven 4-regime style planner + continuous physical math.
+"""AshMoTV H3 Auto Style Director (AshMoTV-H3-StyleSuite): VLM-driven 4-regime style planner + continuous physical math.
 
 Architecture:
   1. Single-pass structured VLM classification (`vlm_clip` -> `REGIME`, `CLUTTERED_BG`, `TINY_DETAIL`, `CAPTION`)
@@ -30,7 +30,7 @@ from . import h3_auto_style as auto_st
 from . import h3_head_probe as hp
 from . import h3_prompts as pr
 
-LOG_PREFIX = "[AshMoTV-H3_StyleSuite | Auto Director]"
+LOG_PREFIX = "[AshMoTV-H3-StyleSuite | Auto Director]"
 CANVAS_MULTIPLE = 32
 STYLE_MAX_SIDE = 768
 

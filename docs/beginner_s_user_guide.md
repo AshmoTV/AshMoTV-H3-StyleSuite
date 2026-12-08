@@ -1,6 +1,6 @@
-# AshMoTV-H3_StyleSuite — Beginner's User Guide
+# AshMoTV-H3-StyleSuite — Beginner's User Guide
 
-Welcome to **AshMoTV-H3_StyleSuite** for **MiniMax H3 Video** and **MiniMax H3 Image**. This pack lets you transfer any art style, physical craft (like wool felt, clay, embroidery, or woodcut), lighting mood, or surface material onto videos and images **without training a LoRA**.
+Welcome to **AshMoTV-H3-StyleSuite** for **MiniMax H3 Video** and **MiniMax H3 Image**. This pack lets you transfer any art style, physical craft (like wool felt, clay, embroidery, or woodcut), lighting mood, or surface material onto videos and images **without training a LoRA**.
 
 ---
 
@@ -9,9 +9,9 @@ Welcome to **AshMoTV-H3_StyleSuite** for **MiniMax H3 Video** and **MiniMax H3 I
 1. **ComfyUI Version:** ComfyUI `v0.38.0+` for MiniMax H3 Video, or `v0.45.0+` for MiniMax H3 Image.
 2. **Install the Pack:** Clone or copy this folder into:
    ```text
-   ComfyUI/custom_nodes/AshMoTV-H3_StyleSuite/
+   ComfyUI/custom_nodes/AshMoTV-H3-StyleSuite/
    ```
-3. **Restart ComfyUI.** All nodes appear under the **`AshMoTV-H3_StyleSuite`** menu. Existing workflows from earlier versions continue to load and execute automatically via built-in legacy compatibility nodes.
+3. **Restart ComfyUI.** All nodes appear under the **`AshMoTV-H3-StyleSuite`** menu. Existing workflows from earlier versions continue to load and execute automatically via built-in legacy compatibility nodes.
 4. **Recommended Models:**
    * **H3 Video:** `minimax_h3_ref2va_pruned_int8_convrot.safetensors`, `minimax_h3_video_vae_int8_convrot.safetensors`, `minimax_h3_audio_vae_fp32.safetensors`, and `qwen3vl_32b_minimax_h3_int8_convrot.safetensors` (`CLIPLoader`, type `minimax`).
    * **H3 Image:** `minimax_h3_image_pruned_int8_convrot.safetensors`, `minimax_h3_image_vae_fp16.safetensors`, and the same H3 CLIP.

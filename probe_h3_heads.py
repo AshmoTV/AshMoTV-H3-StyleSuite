@@ -1,4 +1,4 @@
-"""CLI helper for AshMoTV-H3_StyleSuite head profiles.
+"""CLI helper for AshMoTV-H3-StyleSuite head profiles.
 
 Usage:
   1. Scaffold a 3x3 factorial probe folder + 9 ready-to-generate image prompts:
@@ -68,7 +68,7 @@ def inspect_profile(json_path):
 
 
 def main():
-    ap = argparse.ArgumentParser(description="AshMoTV-H3_StyleSuite Head Style-Purity Profile Helper")
+    ap = argparse.ArgumentParser(description="AshMoTV-H3-StyleSuite Head Style-Purity Profile Helper")
     ap.add_argument("--make-grid", metavar="DIR", help="Create 3x3 subfolder layout + PROMPTS.txt")
     ap.add_argument("--inspect", metavar="PROFILE_JSON", help="Print report & export heatmap PNG for a saved profile")
     args = ap.parse_args()

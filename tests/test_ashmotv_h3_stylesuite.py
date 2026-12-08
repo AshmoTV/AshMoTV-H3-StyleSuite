@@ -1,4 +1,4 @@
-"""Comprehensive CPU unit test suite for AshMoTV-H3_StyleSuite.
+"""Comprehensive CPU unit test suite for AshMoTV-H3-StyleSuite.
 
 Runs standalone without a live ComfyUI installation or GPU:
     python tests/test_ashmotv_h3_stylesuite.py -v
@@ -812,11 +812,11 @@ class TestNodesAndTools(unittest.TestCase):
                 self.assertNotIn("026", out.io_type, f"Output type on {sch.node_id} must not contain 026")
 
         self.assertEqual(cats, {
-            "AshMoTV-H3_StyleSuite": 7,
-            "AshMoTV-H3_StyleSuite/add-ons": 6,
-            "AshMoTV-H3_StyleSuite/advanced-overrides": 6,
-            "AshMoTV-H3_StyleSuite/tools": 3,
-            "AshMoTV-H3_StyleSuite/experimental": 6,
+            "AshMoTV-H3-StyleSuite": 7,
+            "AshMoTV-H3-StyleSuite/add-ons": 6,
+            "AshMoTV-H3-StyleSuite/advanced-overrides": 6,
+            "AshMoTV-H3-StyleSuite/tools": 3,
+            "AshMoTV-H3-StyleSuite/experimental": 6,
         })
 
     def test_legacy_v026_compatibility_aliases_and_slot_interoperability(self):

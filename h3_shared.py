@@ -1,4 +1,4 @@
-"""Two-stream shared attention for MiniMax H3 Video & Image (AshMoTV-H3_StyleSuite — StyleID++ PDR + ACR).
+"""Two-stream shared attention for MiniMax H3 Video & Image (AshMoTV-H3-StyleSuite — StyleID++ PDR + ACR).
 
 v0.24 upgrades over v0.23:
 - Target Mask (VFX Masked Material / Style Replacement):
@@ -40,7 +40,7 @@ import comfy.model_management
 import comfy.quant_ops
 from comfy.ldm.modules.attention import optimized_attention
 
-LOG_PREFIX = "[AshMoTV-H3_StyleSuite | Shared Attention]"
+LOG_PREFIX = "[AshMoTV-H3-StyleSuite | Shared Attention]"
 
 TIME_MODES = ("every_frame", "first_frame")
 APPLY_TO = ("cond_and_uncond", "cond_only")

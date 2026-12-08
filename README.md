@@ -1,4 +1,4 @@
-# AshMoTV-H3_StyleSuite
+# AshMoTV-H3-StyleSuite
 
 Training-free style transfer, VFX masked material replacement, animated style streaming, negative-style repulsion,
 and zero-training identity/prop lock for **MiniMax H3 Video** and **MiniMax H3 Image** in ComfyUI.
@@ -11,33 +11,33 @@ and zero-training identity/prop lock for **MiniMax H3 Video** and **MiniMax H3 I
 
 ---
 
-## Menu Layout (`AshMoTV-H3_StyleSuite`)
+## Menu Layout (`AshMoTV-H3-StyleSuite`)
 
-- **`AshMoTV-H3_StyleSuite` (Core — 7 nodes):**
+- **`AshMoTV-H3-StyleSuite` (Core — 7 nodes):**
   - `AshMoTV H3 Auto Style Director`
   - `AshMoTV H3 Shared Attention (Simple)` / `AshMoTV H3 Shared Attention (Advanced)`
   - `AshMoTV H3 Style Tokens (Simple)` / `AshMoTV H3 Style Tokens (Advanced)`
   - `AshMoTV H3 Prompt Builder`
   - `AshMoTV H3 Style Tokens Inspector`
-- **`AshMoTV-H3_StyleSuite/add-ons` (6 nodes):**
+- **`AshMoTV-H3-StyleSuite/add-ons` (6 nodes):**
   - `AshMoTV H3 SA Add-on: StyleID++ (PDR + ACR)`
   - `AshMoTV H3 SA Add-on: Target Mask (VFX)`
   - `AshMoTV H3 SA Add-on: Animated Reference`
   - `AshMoTV H3 SA Add-on: Anti-Reference`
   - `AshMoTV H3 SA Add-on: Head Profile`
   - `AshMoTV H3 ST Add-on: Auto Caption (VLM)`
-- **`AshMoTV-H3_StyleSuite/advanced-overrides` (6 nodes):**
+- **`AshMoTV-H3-StyleSuite/advanced-overrides` (6 nodes):**
   - `AshMoTV H3 SA Add-on: V2V / I2I Restyle`
   - `AshMoTV H3 SA Add-on: Output AdaIN & Colour`
   - `AshMoTV H3 SA Add-on: Extra Styles`
   - `AshMoTV H3 SA Add-on: Anti-Leak`
   - `AshMoTV H3 SA Add-on: Schedules`
   - `AshMoTV H3 ST Add-on: Subject Removal`
-- **`AshMoTV-H3_StyleSuite/tools` (3 nodes):**
+- **`AshMoTV-H3-StyleSuite/tools` (3 nodes):**
   - `AshMoTV H3 Head Probe`
   - `AshMoTV H3 Style Swatch`
   - `AshMoTV H3 Frame Hold (Animate on 2s/3s)`
-- **`AshMoTV-H3_StyleSuite/experimental` (6 nodes):**
+- **`AshMoTV-H3-StyleSuite/experimental` (6 nodes):**
   - `AshMoTV H3 SA Add-on: NVQG (Experimental)`
   - `AshMoTV H3 SA Add-on: StyleComposer Texture (Experimental)`
   - `AshMoTV H3 SA Add-on: Ref Inversion (Experimental)`
@@ -93,10 +93,10 @@ and zero-training identity/prop lock for **MiniMax H3 Video** and **MiniMax H3 I
 
 ## Installation & Tests
 
-1. Clone or place this repository inside `ComfyUI/custom_nodes/AshMoTV-H3_StyleSuite/`.
+1. Clone or place this repository inside `ComfyUI/custom_nodes/AshMoTV-H3-StyleSuite/`.
 2. Restart ComfyUI (requires ComfyUI v0.38.0+ for H3 Video, v0.45.0+ for H3 Image).
 3. Run the standalone CPU unit test suite (no GPU required):
    ```bash
-   cd ComfyUI/custom_nodes/AshMoTV-H3_StyleSuite
+   cd ComfyUI/custom_nodes/AshMoTV-H3-StyleSuite
    python tests/test_ashmotv_h3_stylesuite.py -v
    ```

@@ -1,6 +1,6 @@
-# AshMoTV-H3_StyleSuite — Agent Handoff, Architecture & Troubleshooting Playbook
+# AshMoTV-H3-StyleSuite — Agent Handoff, Architecture & Troubleshooting Playbook
 
-This document is a technical handoff for any AI agent or developer supporting, debugging, or tuning `AshMoTV-H3_StyleSuite`. It covers the internal architecture, exact execution flow, backward-compatibility aliases, known failure modes, and proven parameter recipes for both **MiniMax H3 Video** and **MiniMax H3 Image**.
+This document is a technical handoff for any AI agent or developer supporting, debugging, or tuning `AshMoTV-H3-StyleSuite`. It covers the internal architecture, exact execution flow, backward-compatibility aliases, known failure modes, and proven parameter recipes for both **MiniMax H3 Video** and **MiniMax H3 Image**.
 
 ---
 
@@ -38,7 +38,7 @@ Style enters MiniMax H3 through two independent pathways that must be diagnosed 
 * **`soft_keys` Override Mechanism (`__init__.py:resolve_fields`):** Auto Director tags Shared Attention core sliders (`start_percent`, `end_percent`, `ref_share_start/end`, `high/low_scale`, `nope_scale`, `ref_sigma_scale`, `blocks`) as `soft_keys`. If the user leaves a slider at `SA_BASE` default, Auto Director's value applies; if the user edits the slider, the user's value wins and logs `user Shared Attention slider(s) took precedence: ...`.
 
 ### 1.4 Backward Compatibility (`__init__.py:LEGACY_NODES`)
-* Primary nodes use clean `AshMoTVH3...` node IDs under `AshMoTV-H3_StyleSuite/...`, outputting `ASHMOTV_H3_SA_ADDONS`, `ASHMOTV_H3_ST_ADDONS`, and `ASHMOTV_H3_ST_INSPECT`.
+* Primary nodes use clean `AshMoTVH3...` node IDs under `AshMoTV-H3-StyleSuite/...`, outputting `ASHMOTV_H3_SA_ADDONS`, `ASHMOTV_H3_ST_ADDONS`, and `ASHMOTV_H3_ST_INSPECT`.
 * All 28 legacy `...V026` node IDs remain registered in `LEGACY_NODES` with `category=""` and `is_deprecated=True` (hidden from menus/search by default), preserving positional input order/defaults and legacy output types (`H3_SA_ADDONS_V026`, `H3_ST_ADDONS_V026`, `H3_ST_INSPECT_V026`).
 * All inputs accept comma-separated union types (`ASHMOTV_H3_...,H3_..._V026`) so existing workflows and mixed new/legacy node graphs validate and execute identically.
 

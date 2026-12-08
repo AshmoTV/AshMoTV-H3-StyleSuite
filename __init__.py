@@ -1,21 +1,21 @@
-"""AshMoTV-H3_StyleSuite: MiniMax H3 Video & Image Style Transfer, VFX Masked Reskin, Animated Reference & Identity Lock.
+"""AshMoTV-H3-StyleSuite: MiniMax H3 Video & Image Style Transfer, VFX Masked Reskin, Animated Reference & Identity Lock.
 
-Menu layout (`AshMoTV-H3_StyleSuite`):
-- Core (`AshMoTV-H3_StyleSuite`):
+Menu layout (`AshMoTV-H3-StyleSuite`):
+- Core (`AshMoTV-H3-StyleSuite`):
     * AshMoTV H3 Auto Style Director (3-control all-in-one planner)
     * AshMoTV H3 Shared Attention (Simple / Advanced)
     * AshMoTV H3 Style Tokens (Simple / Advanced)
     * AshMoTV H3 Prompt Builder
     * AshMoTV H3 Style Tokens Inspector
-- Add-ons (`AshMoTV-H3_StyleSuite/add-ons`):
+- Add-ons (`AshMoTV-H3-StyleSuite/add-ons`):
     * SA: StyleID++ (PDR + ACR), Target Mask (VFX), Animated Reference, Anti-Reference, Head Profile (Style / Content)
     * ST: Auto Caption (VLM) (with caption_focus & multi-frame contact sheets)
-- Advanced Overrides (`AshMoTV-H3_StyleSuite/advanced-overrides`):
+- Advanced Overrides (`AshMoTV-H3-StyleSuite/advanced-overrides`):
     * SA: V2V / I2I Restyle, Output AdaIN & Colour, Extra Styles, Anti-Leak, Schedules
     * ST: Subject Removal
-- Tools (`AshMoTV-H3_StyleSuite/tools`):
+- Tools (`AshMoTV-H3-StyleSuite/tools`):
     * Head Probe (H3 Video & H3 Image), Style Swatch, Frame Hold (Animate on 2s/3s)
-- Experimental (`AshMoTV-H3_StyleSuite/experimental`):
+- Experimental (`AshMoTV-H3-StyleSuite/experimental`):
     * NVQG, StyleComposer Texture, Ref Inversion, Picture Token Gate, Velocity Guidance, Style Delta Boost
 
 Every add-on is off until connected. Connecting the same add-on twice: the later one wins.
@@ -44,9 +44,9 @@ from . import h3_style_tokens as st
 from . import h3_swatch as sw
 from . import h3_tooltips as tt
 
-SUITE_NAME = "AshMoTV-H3_StyleSuite"
+SUITE_NAME = "AshMoTV-H3-StyleSuite"
 CANVAS_MULTIPLE = 32
-CAT = "AshMoTV-H3_StyleSuite"
+CAT = "AshMoTV-H3-StyleSuite"
 CAT_ADD = CAT + "/add-ons"
 CAT_OVR = CAT + "/advanced-overrides"
 CAT_TOOLS = CAT + "/tools"
@@ -513,7 +513,7 @@ class AshMoTVH3SharedAttentionAdvanced(io.ComfyNode):
 
 
 # ---------------------------------------------------------------------------
-# Main SA Add-ons (`AshMoTV-H3_StyleSuite/add-ons`)
+# Main SA Add-ons (`AshMoTV-H3-StyleSuite/add-ons`)
 # ---------------------------------------------------------------------------
 
 def _addon_schema(node_id, title, description, inputs, category=CAT_ADD, aliases=None):
@@ -837,7 +837,7 @@ class AshMoTVH3SASchedules(io.ComfyNode):
 
 
 # ---------------------------------------------------------------------------
-# Experimental SA Add-ons (`AshMoTV-H3_StyleSuite/experimental`)
+# Experimental SA Add-ons (`AshMoTV-H3-StyleSuite/experimental`)
 # ---------------------------------------------------------------------------
 
 class AshMoTVH3SANVQG(io.ComfyNode):
@@ -1399,7 +1399,7 @@ class AshMoTVH3StyleTokensInspector(io.ComfyNode):
 
 
 # ---------------------------------------------------------------------------
-# Tools (`AshMoTV-H3_StyleSuite/tools`)
+# Tools (`AshMoTV-H3-StyleSuite/tools`)
 # ---------------------------------------------------------------------------
 
 def _parse_sigma_list(text):
