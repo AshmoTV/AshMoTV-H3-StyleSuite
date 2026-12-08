@@ -80,6 +80,8 @@ and zero-training identity/prop lock for **MiniMax H3 Video** and **MiniMax H3 I
 | `07_h3_image_t2i_style.json` | MiniMax-H3-Image Text-to-Image style transfer (6-step PDD Euler/Simple). |
 | `08_h3_image_i2i_restyle.json` | MiniMax-H3-Image Image-to-Image restyle with late-step `<Picture 1>` cut (`cut_ref_images = True`). |
 | `09_v2v_styleidpp_pdr_acr.json` | Manual V2V restyle powered by StyleID++ (`pdr_no_rope = True` + chunked temporal ACR on blocks `18-45`). |
+| `AshMoTV_Style stream_H3 T2V.json` | AshMoTV full T2V Style Stream graph (Advanced Shared Attention + Advanced Style Tokens + VLM Auto Caption + Subject Removal + Head Profile + Anti-Leak + Extra Styles). |
+| `AshMoTV_h3_image_t2i_style.json` | AshMoTV H3-Image T2I style graph (Prompt Builder + VLM Auto Caption + Style Tokens + Subject Removal + StyleID++ + Output AdaIN + Head Profile). |
 
 ---
 

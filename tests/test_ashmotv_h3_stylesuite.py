@@ -964,7 +964,7 @@ class TestNodesAndTools(unittest.TestCase):
     def test_bundled_workflows_are_valid(self):
         import json
         wf_dir = os.path.join(ROOT, "workflows")
-        expected = {
+        expected_api = {
             "00_auto_style_director_v2v.json",
             "00b_auto_style_director_t2v.json",
             "01_t2v_style.json",
@@ -977,10 +977,15 @@ class TestNodesAndTools(unittest.TestCase):
             "08_h3_image_i2i_restyle.json",
             "09_v2v_styleidpp_pdr_acr.json",
         }
+        expected_ui = {
+            "AshMoTV_Style stream_H3 T2V.json",
+            "AshMoTV_h3_image_t2i_style.json",
+        }
         found = set(os.listdir(wf_dir))
-        self.assertEqual(found, expected)
+        self.assertEqual(found, expected_api | expected_ui)
         schemas = {n.define_schema().node_id: n.define_schema() for n in pkg.NODES}
-        for fn in sorted(expected):
+
+        for fn in sorted(expected_api):
             with open(os.path.join(wf_dir, fn), "r", encoding="utf-8") as f:
                 raw = f.read()
             self.assertNotIn("026", raw, f"{fn}: must not reference 026")
@@ -996,13 +1001,11 @@ class TestNodesAndTools(unittest.TestCase):
                     in_map = {i.id: i for i in sch.inputs}
                     for k, val in nd["inputs"].items():
                         self.assertIn(k, in_map, f"{fn}:{nid} {ct} has no input {k}")
-                        # If combo with static string value, verify it is in allowed options!
                         inp = in_map[k]
                         if inp.io_type == "COMBO" and isinstance(val, str):
                             opts = inp.kw.get("options") or []
                             if opts:
                                 self.assertIn(val, opts, f"{fn}:{nid} {ct}.{k}={val!r} not in {opts}")
-                    # Verify every required non-optional input is supplied
                     for inp in sch.inputs:
                         if not inp.optional:
                             self.assertIn(inp.id, nd["inputs"], f"{fn}:{nid} {ct} missing required input {inp.id}")
@@ -1023,6 +1026,43 @@ class TestNodesAndTools(unittest.TestCase):
                 for k, v in nd["inputs"].items():
                     if isinstance(v, list) and len(v) == 2 and isinstance(v[0], str):
                         self.assertIn(v[0], wf, f"{fn}:{nid}.{k} links to missing node {v[0]}")
+
+        widget_types = {"INT", "FLOAT", "STRING", "BOOLEAN", "COMBO"}
+        for fn in sorted(expected_ui):
+            with open(os.path.join(wf_dir, fn), "r", encoding="utf-8") as f:
+                wf = json.load(f)
+            self.assertIn("nodes", wf, f"{fn}: expected UI format")
+            nodes_by_id = {n["id"]: n for n in wf["nodes"]}
+            suite_nodes = [n for n in wf["nodes"] if n.get("type", "").startswith(("AshMoTVH3", "H3"))]
+            self.assertTrue(suite_nodes, f"{fn}: expected AshMoTVH3 suite nodes")
+            for n in suite_nodes:
+                nt = n["type"]
+                self.assertFalse(nt.endswith(("V022", "V023", "V024", "V025", "V026")), f"{fn}: outdated node {nt}")
+                self.assertIn(nt, schemas, f"{fn}: unknown node {nt}")
+                sch = schemas[nt]
+                sch_widgets = [i for i in sch.inputs if i.io_type in widget_types and not i.kw.get("force_input", False)]
+                wv = n.get("widgets_values") or []
+                self.assertEqual(len(wv), len(sch_widgets), f"{fn}: node {n['id']} ({nt}) widget count mismatch")
+                wvn = n.get("widgets_values_named") or {}
+                for inp, val in zip(sch_widgets, wv):
+                    if inp.id in wvn:
+                        self.assertEqual(wvn[inp.id], val, f"{fn}: node {n['id']} ({nt}).{inp.id} mismatch")
+                    if inp.io_type == "BOOLEAN":
+                        self.assertIsInstance(val, bool, f"{fn}: node {n['id']} ({nt}).{inp.id} expected bool, got {val!r}")
+                    if inp.io_type == "COMBO" and isinstance(val, str):
+                        opts = inp.kw.get("options") or []
+                        if opts:
+                            self.assertIn(val, opts, f"{fn}: node {n['id']} ({nt}).{inp.id}={val!r} not in {opts}")
+            for link in wf.get("links") or []:
+                _, src_id, src_slot, dst_id, dst_slot, _ = link
+                if src_id in nodes_by_id and dst_id in nodes_by_id:
+                    st_type = nodes_by_id[src_id].get("type", "")
+                    dt_type = nodes_by_id[dst_id].get("type", "")
+                    if st_type in schemas and dt_type in schemas:
+                        out_t = schemas[st_type].outputs[src_slot].io_type
+                        dst_in_name = nodes_by_id[dst_id]["inputs"][dst_slot]["name"]
+                        in_t = next(i.io_type for i in schemas[dt_type].inputs if i.id == dst_in_name)
+                        self.assertTrue(bool({t.strip() for t in out_t.split(",")} & {t.strip() for t in in_t.split(",")}))
 
 
 

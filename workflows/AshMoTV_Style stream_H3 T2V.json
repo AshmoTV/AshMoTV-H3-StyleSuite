@@ -1,0 +1,2713 @@
+{
+  "id": "5bd043cc-adc4-4136-b5e8-565c29083584",
+  "revision": 0,
+  "last_node_id": 993,
+  "last_link_id": 99,
+  "nodes": [
+    {
+      "id": 119,
+      "type": "VAELoader",
+      "pos": [
+        100,
+        130
+      ],
+      "size": [
+        270,
+        58
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "VAE",
+          "type": "VAE",
+          "links": [
+            4,
+            17,
+            69
+          ]
+        }
+      ],
+      "title": "Video VAE",
+      "properties": {
+        "Node name for S&R": "VAELoader"
+      },
+      "widgets_values": [
+        "minimax_h3_video_vae_int8_convrot.safetensors"
+      ],
+      "widgets_values_named": {
+        "vae_name": "minimax_h3_video_vae_int8_convrot.safetensors"
+      }
+    },
+    {
+      "id": 120,
+      "type": "VAELoader",
+      "pos": [
+        100,
+        318
+      ],
+      "size": [
+        270,
+        58
+      ],
+      "flags": {},
+      "order": 1,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "VAE",
+          "type": "VAE",
+          "links": [
+            2,
+            18
+          ]
+        }
+      ],
+      "title": "Audio VAE",
+      "properties": {
+        "Node name for S&R": "VAELoader"
+      },
+      "widgets_values": [
+        "minimax_h3_audio_vae_fp32.safetensors"
+      ],
+      "widgets_values_named": {
+        "vae_name": "minimax_h3_audio_vae_fp32.safetensors"
+      }
+    },
+    {
+      "id": 121,
+      "type": "VAEDecodeAudio",
+      "pos": [
+        3560.4115234375004,
+        130
+      ],
+      "size": [
+        164.2388671875,
+        46
+      ],
+      "flags": {},
+      "order": 36,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "samples",
+          "type": "LATENT",
+          "link": 1
+        },
+        {
+          "name": "vae",
+          "type": "VAE",
+          "link": 2
+        }
+      ],
+      "outputs": [
+        {
+          "name": "AUDIO",
+          "type": "AUDIO",
+          "links": [
+            20
+          ]
+        }
+      ],
+      "title": "Decode audio",
+      "properties": {
+        "Node name for S&R": "VAEDecodeAudio"
+      }
+    },
+    {
+      "id": 122,
+      "type": "VAEDecode",
+      "pos": [
+        3560.4115234375004,
+        306
+      ],
+      "size": [
+        140,
+        46
+      ],
+      "flags": {},
+      "order": 37,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "samples",
+          "type": "LATENT",
+          "link": 3
+        },
+        {
+          "name": "vae",
+          "type": "VAE",
+          "link": 4
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            19,
+            25
+          ]
+        }
+      ],
+      "title": "Decode video",
+      "properties": {
+        "Node name for S&R": "VAEDecode"
+      }
+    },
+    {
+      "id": 123,
+      "type": "KSamplerSelect",
+      "pos": [
+        100,
+        506
+      ],
+      "size": [
+        270,
+        58
+      ],
+      "flags": {},
+      "order": 2,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "SAMPLER",
+          "type": "SAMPLER",
+          "links": [
+            8
+          ]
+        }
+      ],
+      "title": "Sampler",
+      "properties": {
+        "Node name for S&R": "KSamplerSelect"
+      },
+      "widgets_values": [
+        "res_multistep"
+      ],
+      "widgets_values_named": {
+        "sampler_name": "res_multistep"
+      }
+    },
+    {
+      "id": 124,
+      "type": "BasicScheduler",
+      "pos": [
+        2878.0476562500003,
+        130
+      ],
+      "size": [
+        270,
+        106
+      ],
+      "flags": {},
+      "order": 33,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 5
+        }
+      ],
+      "outputs": [
+        {
+          "name": "SIGMAS",
+          "type": "SIGMAS",
+          "links": [
+            9
+          ]
+        }
+      ],
+      "title": "Scheduler",
+      "properties": {
+        "Node name for S&R": "BasicScheduler"
+      },
+      "widgets_values": [
+        "simple",
+        8,
+        1
+      ],
+      "widgets_values_named": {
+        "scheduler": "simple",
+        "steps": 8,
+        "denoise": 1
+      }
+    },
+    {
+      "id": 125,
+      "type": "SamplerCustomAdvanced",
+      "pos": [
+        3248.0476562500003,
+        130
+      ],
+      "size": [
+        212.3638671875,
+        106
+      ],
+      "flags": {},
+      "order": 35,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "noise",
+          "type": "NOISE",
+          "link": 6
+        },
+        {
+          "name": "guider",
+          "type": "GUIDER",
+          "link": 7
+        },
+        {
+          "name": "sampler",
+          "type": "SAMPLER",
+          "link": 8
+        },
+        {
+          "name": "sigmas",
+          "type": "SIGMAS",
+          "link": 9
+        },
+        {
+          "name": "latent_image",
+          "type": "LATENT",
+          "link": 10
+        }
+      ],
+      "outputs": [
+        {
+          "name": "output",
+          "type": "LATENT",
+          "links": [
+            1,
+            3
+          ]
+        },
+        {
+          "name": "denoised_output",
+          "type": "LATENT",
+          "links": null
+        }
+      ],
+      "title": "Sample",
+      "properties": {
+        "Node name for S&R": "SamplerCustomAdvanced"
+      }
+    },
+    {
+      "id": 126,
+      "type": "BasicGuider",
+      "pos": [
+        2878.0476562500003,
+        366
+      ],
+      "size": [
+        159.568359375,
+        46
+      ],
+      "flags": {},
+      "order": 34,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 11
+        },
+        {
+          "name": "conditioning",
+          "type": "CONDITIONING",
+          "link": 78
+        }
+      ],
+      "outputs": [
+        {
+          "name": "GUIDER",
+          "type": "GUIDER",
+          "links": [
+            7
+          ]
+        }
+      ],
+      "title": "Guider",
+      "properties": {
+        "Node name for S&R": "BasicGuider"
+      }
+    },
+    {
+      "id": 127,
+      "type": "UNETLoader",
+      "pos": [
+        100,
+        694
+      ],
+      "size": [
+        270,
+        82
+      ],
+      "flags": {},
+      "order": 3,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "MODEL",
+          "type": "MODEL",
+          "links": [
+            21
+          ]
+        }
+      ],
+      "title": "AshMoTV H3 ref2va",
+      "properties": {
+        "Node name for S&R": "UNETLoader"
+      },
+      "widgets_values": [
+        "minimax_h3_ref2va_pruned_int8_convrot.safetensors",
+        "default"
+      ],
+      "widgets_values_named": {
+        "unet_name": "minimax_h3_ref2va_pruned_int8_convrot.safetensors",
+        "weight_dtype": "default"
+      }
+    },
+    {
+      "id": 128,
+      "type": "CLIPLoader",
+      "pos": [
+        100,
+        856.9686261247452
+      ],
+      "size": [
+        270,
+        106
+      ],
+      "flags": {},
+      "order": 4,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "CLIP",
+          "type": "CLIP",
+          "links": [
+            16,
+            75
+          ]
+        }
+      ],
+      "title": "AshMoTV H3 text encoder",
+      "properties": {
+        "Node name for S&R": "CLIPLoader"
+      },
+      "widgets_values": [
+        "qwen3vl_32b_minimax_h3_int8_convrot.safetensors",
+        "minimax",
+        "default"
+      ],
+      "widgets_values_named": {
+        "clip_name": "qwen3vl_32b_minimax_h3_int8_convrot.safetensors",
+        "type": "minimax",
+        "device": "default"
+      }
+    },
+    {
+      "id": 129,
+      "type": "RandomNoise",
+      "pos": [
+        104.87453187616194,
+        1033.6355791898166
+      ],
+      "size": [
+        270,
+        82
+      ],
+      "flags": {},
+      "order": 5,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "NOISE",
+          "type": "NOISE",
+          "links": [
+            6
+          ]
+        }
+      ],
+      "title": "Seed",
+      "properties": {
+        "Node name for S&R": "RandomNoise"
+      },
+      "widgets_values": [
+        99279770432963,
+        "fixed"
+      ],
+      "widgets_values_named": {
+        "noise_seed": 99279770432963,
+        "control_after_generate": "fixed"
+      }
+    },
+    {
+      "id": 136,
+      "type": "MiniMaxH3ReferenceToVideo",
+      "pos": [
+        1044.7569303146154,
+        712.2409213376714
+      ],
+      "size": [
+        400,
+        304
+      ],
+      "flags": {},
+      "order": 26,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "clip",
+          "type": "CLIP",
+          "link": 16
+        },
+        {
+          "name": "vae",
+          "shape": 7,
+          "type": "VAE",
+          "link": 17
+        },
+        {
+          "name": "audio_vae",
+          "shape": 7,
+          "type": "VAE",
+          "link": 18
+        },
+        {
+          "name": "ref_images.ref_image_0",
+          "shape": 7,
+          "type": "IMAGE",
+          "link": null
+        },
+        {
+          "name": "ref_videos.ref_video_0",
+          "shape": 7,
+          "type": "IMAGE",
+          "link": null
+        },
+        {
+          "name": "ref_video_audios.ref_video_audio_0",
+          "shape": 7,
+          "type": "AUDIO",
+          "link": null
+        },
+        {
+          "name": "ref_audios.ref_audio_0",
+          "shape": 7,
+          "type": "AUDIO",
+          "link": null
+        },
+        {
+          "name": "prompt",
+          "type": "STRING",
+          "widget": {
+            "name": "prompt"
+          },
+          "link": 93
+        },
+        {
+          "name": "width",
+          "type": "INT",
+          "widget": {
+            "name": "width"
+          },
+          "link": 14
+        },
+        {
+          "name": "height",
+          "type": "INT",
+          "widget": {
+            "name": "height"
+          },
+          "link": 15
+        }
+      ],
+      "outputs": [
+        {
+          "name": "positive",
+          "type": "CONDITIONING",
+          "links": [
+            77
+          ]
+        },
+        {
+          "name": "LATENT",
+          "type": "LATENT",
+          "links": [
+            10
+          ]
+        }
+      ],
+      "title": "Reference to Video",
+      "properties": {
+        "Node name for S&R": "MiniMaxH3ReferenceToVideo"
+      },
+      "widgets_values": [
+        "",
+        1344,
+        768,
+        73,
+        "match"
+      ],
+      "widgets_values_named": {
+        "prompt": "",
+        "width": 1344,
+        "height": 768,
+        "length": 73,
+        "ref_image_size": "match"
+      }
+    },
+    {
+      "id": 139,
+      "type": "LoadImage",
+      "pos": [
+        115.44867649325317,
+        1182.7204596809402
+      ],
+      "size": [
+        282.798828125,
+        314
+      ],
+      "flags": {},
+      "order": 6,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            31
+          ]
+        },
+        {
+          "name": "MASK",
+          "type": "MASK",
+          "links": [
+            85,
+            96,
+            99
+          ]
+        }
+      ],
+      "title": "Style image",
+      "properties": {
+        "Node name for S&R": "LoadImage",
+        "image": "clipspace-painted-masked-1796746599876.png [input]"
+      },
+      "widgets_values": [
+        "63a003310f9c7b785b4be62476eeedf8.jpg",
+        "image"
+      ],
+      "widgets_values_named": {
+        "image": "63a003310f9c7b785b4be62476eeedf8.jpg",
+        "upload": "image"
+      }
+    },
+    {
+      "id": 154,
+      "type": "ResolutionSelector",
+      "pos": [
+        121.24111799251479,
+        1945.6511012034684
+      ],
+      "size": [
+        270,
+        150
+      ],
+      "flags": {},
+      "order": 7,
+      "mode": 4,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "width",
+          "type": "INT",
+          "links": null
+        },
+        {
+          "name": "height",
+          "type": "INT",
+          "links": null
+        }
+      ],
+      "title": "Resolution 0.8 MP",
+      "properties": {
+        "Node name for S&R": "ResolutionSelector"
+      },
+      "widgets_values": [
+        "16:9 (Widescreen)",
+        0.3,
+        32
+      ],
+      "widgets_values_named": {
+        "aspect_ratio": "16:9 (Widescreen)",
+        "megapixels": 0.3,
+        "multiple": 32
+      }
+    },
+    {
+      "id": 176,
+      "type": "VHS_VideoCombine",
+      "pos": [
+        3824.6503906250005,
+        130
+      ],
+      "size": [
+        220.7333984375,
+        621.7273615056818
+      ],
+      "flags": {},
+      "order": 38,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "link": 19
+        },
+        {
+          "name": "audio",
+          "shape": 7,
+          "type": "AUDIO",
+          "link": 20
+        },
+        {
+          "name": "meta_batch",
+          "shape": 7,
+          "type": "VHS_BatchManager",
+          "link": null
+        },
+        {
+          "name": "vae",
+          "shape": 7,
+          "type": "VAE",
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Filenames",
+          "type": "VHS_FILENAMES",
+          "links": null
+        }
+      ],
+      "title": "Save video",
+      "properties": {
+        "Node name for S&R": "VHS_VideoCombine"
+      },
+      "widgets_values": {
+        "frame_rate": 24,
+        "loop_count": 0,
+        "filename_prefix": "h3_shared_lab/v022_caption/24_caricature__cap_img",
+        "format": "video/webm",
+        "pix_fmt": "yuv420p",
+        "crf": 12,
+        "save_metadata": true,
+        "trim_to_audio": false,
+        "pingpong": false,
+        "save_output": true,
+        "videopreview": {
+          "hidden": false,
+          "paused": false,
+          "params": {
+            "filename": "24_caricature__cap_img_00053-audio.webm",
+            "subfolder": "h3_shared_lab\\v022_caption",
+            "type": "output",
+            "format": "video/webm",
+            "frame_rate": 24,
+            "workflow": "24_caricature__cap_img_00053.png",
+            "fullpath": "H:\\ComfyUI_windows_portable\\ComfyUI\\output\\h3_shared_lab\\v022_caption\\24_caricature__cap_img_00053-audio.webm",
+            "metadata": {
+              "kind": "video",
+              "width": 704,
+              "height": 960,
+              "duration": 3.041,
+              "fps": 24
+            },
+            "id": "f3723bce-2fe6-4ae3-9363-4e0fc701a760"
+          }
+        }
+      },
+      "widgets_values_named": {
+        "frame_rate": 24,
+        "loop_count": 0,
+        "filename_prefix": "h3_shared_lab/v022_caption/24_caricature__cap_img",
+        "format": "video/webm",
+        "pix_fmt": "yuv420p",
+        "crf": 12,
+        "save_metadata": true,
+        "trim_to_audio": false,
+        "pingpong": false,
+        "save_output": true,
+        "videopreview": {
+          "hidden": false,
+          "paused": false,
+          "params": {
+            "filename": "24_caricature__cap_img_00053-audio.webm",
+            "subfolder": "h3_shared_lab\\v022_caption",
+            "type": "output",
+            "format": "video/webm",
+            "frame_rate": 24,
+            "workflow": "24_caricature__cap_img_00053.png",
+            "fullpath": "H:\\ComfyUI_windows_portable\\ComfyUI\\output\\h3_shared_lab\\v022_caption\\24_caricature__cap_img_00053-audio.webm",
+            "metadata": {
+              "kind": "video",
+              "width": 704,
+              "height": 960,
+              "duration": 3.041,
+              "fps": 24
+            },
+            "id": "f3723bce-2fe6-4ae3-9363-4e0fc701a760"
+          }
+        }
+      }
+    },
+    {
+      "id": 192,
+      "type": "ModelAttentionBackend",
+      "pos": [
+        768.9481389128697,
+        -36.466453693880226
+      ],
+      "size": [
+        270,
+        58
+      ],
+      "flags": {},
+      "order": 18,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 21
+        }
+      ],
+      "outputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "links": [
+            22
+          ]
+        }
+      ],
+      "title": "Attention backend",
+      "properties": {
+        "Node name for S&R": "ModelAttentionBackend"
+      },
+      "widgets_values": [
+        "comfy kitchen attention"
+      ],
+      "widgets_values_named": {
+        "attention": "comfy kitchen attention"
+      }
+    },
+    {
+      "id": 378,
+      "type": "BlockSparseAttention",
+      "pos": [
+        1073.54844405827,
+        -38.386715919303164
+      ],
+      "size": [
+        270,
+        250
+      ],
+      "flags": {},
+      "order": 24,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 22
+        }
+      ],
+      "outputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "links": [
+            94
+          ]
+        }
+      ],
+      "title": "Block sparse attention",
+      "properties": {
+        "Node name for S&R": "BlockSparseAttention"
+      },
+      "widgets_values": [
+        "sol-attn",
+        1.3,
+        0.2,
+        0.9,
+        "0-2,47-49",
+        12288,
+        256,
+        "exact_kv_and_rows",
+        false
+      ],
+      "widgets_values_named": {
+        "selection": "sol-attn",
+        "selection.tau": 1.3,
+        "start_percent": 0.2,
+        "end_percent": 0.9,
+        "dense_blocks": "0-2,47-49",
+        "min_tokens": 12288,
+        "extra_tokens": 256,
+        "sink_conditioning": "exact_kv_and_rows",
+        "verbose": false
+      }
+    },
+    {
+      "id": 381,
+      "type": "ModelPreviewOverrideKJ",
+      "pos": [
+        2418.0476562500003,
+        130
+      ],
+      "size": [
+        360,
+        480
+      ],
+      "flags": {},
+      "order": 32,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 74
+        },
+        {
+          "name": "vae",
+          "shape": 7,
+          "type": "VAE",
+          "link": null
+        },
+        {
+          "name": "audio_vae",
+          "shape": 7,
+          "type": "VAE",
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "MODEL",
+          "type": "MODEL",
+          "links": [
+            5,
+            11
+          ]
+        }
+      ],
+      "title": "Preview override",
+      "properties": {
+        "Node name for S&R": "ModelPreviewOverrideKJ"
+      },
+      "widgets_values": [
+        1024,
+        80,
+        true,
+        20,
+        8,
+        "taeh3.safetensors",
+        ""
+      ],
+      "widgets_values_named": {
+        "max_resolution": 1024,
+        "jpeg_quality": 80,
+        "suppress_default_preview": true,
+        "preview_frames": 20,
+        "preview_fps": 8,
+        "tiny_vae": "taeh3.safetensors",
+        "preview": ""
+      }
+    },
+    {
+      "id": 387,
+      "type": "ImageConcatMulti",
+      "pos": [
+        3813.188685844048,
+        940.3320520033665
+      ],
+      "size": [
+        270,
+        150
+      ],
+      "flags": {},
+      "order": 39,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "image_1",
+          "type": "IMAGE,MASK",
+          "link": 24
+        },
+        {
+          "name": "image_2",
+          "shape": 7,
+          "type": "IMAGE,MASK",
+          "link": 25
+        }
+      ],
+      "outputs": [
+        {
+          "name": "output",
+          "type": "IMAGE",
+          "links": [
+            26
+          ]
+        }
+      ],
+      "title": "Style beside video",
+      "properties": {},
+      "widgets_values": [
+        2,
+        "right",
+        true,
+        null
+      ],
+      "widgets_values_named": {
+        "inputcount": 2,
+        "direction": "right",
+        "match_image_size": true,
+        "Update inputs": null
+      }
+    },
+    {
+      "id": 389,
+      "type": "VHS_VideoCombine",
+      "pos": [
+        4194.650390625,
+        130
+      ],
+      "size": [
+        220.7333984375,
+        484.8636807528409
+      ],
+      "flags": {},
+      "order": 40,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "link": 26
+        },
+        {
+          "name": "audio",
+          "shape": 7,
+          "type": "AUDIO",
+          "link": null
+        },
+        {
+          "name": "meta_batch",
+          "shape": 7,
+          "type": "VHS_BatchManager",
+          "link": null
+        },
+        {
+          "name": "vae",
+          "shape": 7,
+          "type": "VAE",
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Filenames",
+          "type": "VHS_FILENAMES",
+          "links": null
+        }
+      ],
+      "title": "Save side by side",
+      "properties": {
+        "Node name for S&R": "VHS_VideoCombine"
+      },
+      "widgets_values": {
+        "frame_rate": 24,
+        "loop_count": 0,
+        "filename_prefix": "h3_shared_lab/v022_caption/24_caricature__cap_img_sbs",
+        "format": "video/webm",
+        "pix_fmt": "yuv420p",
+        "crf": 20,
+        "save_metadata": true,
+        "trim_to_audio": false,
+        "pingpong": false,
+        "save_output": true,
+        "videopreview": {
+          "hidden": false,
+          "paused": false,
+          "params": {
+            "filename": "24_caricature__cap_img_sbs_00053.webm",
+            "subfolder": "h3_shared_lab\\v022_caption",
+            "type": "output",
+            "format": "video/webm",
+            "frame_rate": 24,
+            "workflow": "24_caricature__cap_img_sbs_00053.png",
+            "fullpath": "H:\\ComfyUI_windows_portable\\ComfyUI\\output\\h3_shared_lab\\v022_caption\\24_caricature__cap_img_sbs_00053.webm",
+            "metadata": {
+              "kind": "video",
+              "width": 1408,
+              "height": 960,
+              "duration": 3.042,
+              "fps": 24
+            },
+            "id": "5f25dce7-7367-4846-8062-a64acd25c378"
+          }
+        }
+      },
+      "widgets_values_named": {
+        "frame_rate": 24,
+        "loop_count": 0,
+        "filename_prefix": "h3_shared_lab/v022_caption/24_caricature__cap_img_sbs",
+        "format": "video/webm",
+        "pix_fmt": "yuv420p",
+        "crf": 20,
+        "save_metadata": true,
+        "trim_to_audio": false,
+        "pingpong": false,
+        "save_output": true,
+        "videopreview": {
+          "hidden": false,
+          "paused": false,
+          "params": {
+            "filename": "24_caricature__cap_img_sbs_00053.webm",
+            "subfolder": "h3_shared_lab\\v022_caption",
+            "type": "output",
+            "format": "video/webm",
+            "frame_rate": 24,
+            "workflow": "24_caricature__cap_img_sbs_00053.png",
+            "fullpath": "H:\\ComfyUI_windows_portable\\ComfyUI\\output\\h3_shared_lab\\v022_caption\\24_caricature__cap_img_sbs_00053.webm",
+            "metadata": {
+              "kind": "video",
+              "width": 1408,
+              "height": 960,
+              "duration": 3.042,
+              "fps": 24
+            },
+            "id": "5f25dce7-7367-4846-8062-a64acd25c378"
+          }
+        }
+      }
+    },
+    {
+      "id": 392,
+      "type": "PrimitiveStringMultiline",
+      "pos": [
+        117.4438538446861,
+        2169.7878908462194
+      ],
+      "size": [
+        400,
+        200
+      ],
+      "flags": {},
+      "order": 8,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "STRING",
+          "type": "STRING",
+          "links": [
+            93
+          ]
+        }
+      ],
+      "title": "Video prompt",
+      "properties": {
+        "Node name for S&R": "PrimitiveStringMultiline"
+      },
+      "widgets_values": [
+        "integrated_multimodal_description: [Shot 1] In the vacuum of deep space, a dense, rapidly spinning neutron star wrapped in visible arcs of violet magnetic plasma orbits a bloated, dying red giant star, siphoning a continuous ribbon of incandescent stellar gas across the void. [Shot 2] At 00:03.900, the magnetic field lines snap and reconnect in a blinding burst of ultraviolet light, hurling a symmetrical ring of glowing heavy-element debris outward through the surrounding nebula dust.\noverall_soundscape: A low, vibrating sub-bass electromagnetic hum that builds in pitch until a sharp, resonant plasma snap echoes into a deep cosmic hiss.\nnon_diegetic_music: N/A"
+      ],
+      "widgets_values_named": {
+        "value": "integrated_multimodal_description: [Shot 1] In the vacuum of deep space, a dense, rapidly spinning neutron star wrapped in visible arcs of violet magnetic plasma orbits a bloated, dying red giant star, siphoning a continuous ribbon of incandescent stellar gas across the void. [Shot 2] At 00:03.900, the magnetic field lines snap and reconnect in a blinding burst of ultraviolet light, hurling a symmetrical ring of glowing heavy-element debris outward through the surrounding nebula dust.\noverall_soundscape: A low, vibrating sub-bass electromagnetic hum that builds in pitch until a sharp, resonant plasma snap echoes into a deep cosmic hiss.\nnon_diegetic_music: N/A"
+      }
+    },
+    {
+      "id": 399,
+      "type": "ImageResizeKJv2",
+      "pos": [
+        577.3157877007252,
+        338.0668392348877
+      ],
+      "size": [
+        270,
+        336
+      ],
+      "flags": {},
+      "order": 19,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "image",
+          "type": "IMAGE",
+          "link": 31
+        },
+        {
+          "name": "mask",
+          "shape": 7,
+          "type": "MASK",
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            24,
+            70,
+            76,
+            81
+          ]
+        },
+        {
+          "name": "width",
+          "type": "INT",
+          "links": [
+            14,
+            72
+          ]
+        },
+        {
+          "name": "height",
+          "type": "INT",
+          "links": [
+            15,
+            73
+          ]
+        },
+        {
+          "name": "mask",
+          "type": "MASK",
+          "links": null
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "ImageResizeKJv2"
+      },
+      "widgets_values": [
+        0,
+        960,
+        "lanczos",
+        "resize",
+        "0, 0, 0",
+        "center",
+        32,
+        "cpu"
+      ],
+      "widgets_values_named": {
+        "width": 0,
+        "height": 960,
+        "upscale_method": "lanczos",
+        "keep_proportion": "resize",
+        "pad_color": "0, 0, 0",
+        "crop_position": "center",
+        "divisible_by": 32,
+        "device": "cpu"
+      }
+    },
+    {
+      "id": 950,
+      "type": "LoadImageMask",
+      "pos": [
+        116.88762351599645,
+        1555.372700366694
+      ],
+      "size": [
+        282.798828125,
+        318.0000000000002
+      ],
+      "flags": {},
+      "order": 9,
+      "mode": 4,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "MASK",
+          "type": "MASK",
+          "links": []
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "LoadImageMask"
+      },
+      "widgets_values": [
+        "h3mask_24_caricature.png",
+        "red",
+        "image"
+      ],
+      "widgets_values_named": {
+        "image": "h3mask_24_caricature.png",
+        "channel": "red",
+        "upload": "image"
+      }
+    },
+    {
+      "id": 971,
+      "type": "CLIPLoader",
+      "pos": [
+        700.5793703204059,
+        1478.0952808480117
+      ],
+      "size": [
+        270,
+        106
+      ],
+      "flags": {},
+      "order": 10,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "CLIP",
+          "type": "CLIP",
+          "links": [
+            80
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "CLIPLoader"
+      },
+      "widgets_values": [
+        "qwen3vl_4b_bf16.safetensors",
+        "krea2",
+        "default"
+      ],
+      "widgets_values_named": {
+        "clip_name": "qwen3vl_4b_bf16.safetensors",
+        "type": "krea2",
+        "device": "default"
+      }
+    },
+    {
+      "id": 972,
+      "type": "PreviewAny",
+      "pos": [
+        1935.6031990497813,
+        1391.1470040209056
+      ],
+      "size": [
+        472.4954178928008,
+        259.4037648156798
+      ],
+      "flags": {},
+      "order": 29,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "source",
+          "type": "*",
+          "link": 82
+        }
+      ],
+      "outputs": [
+        {
+          "name": "STRING",
+          "type": "STRING",
+          "links": null
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "PreviewAny"
+      },
+      "widgets_values": [],
+      "widgets_values_named": {}
+    },
+    {
+      "id": 975,
+      "type": "LoadImage",
+      "pos": [
+        649.8657950608078,
+        2180.7556273242926
+      ],
+      "size": [
+        282.798828125,
+        314
+      ],
+      "flags": {},
+      "order": 11,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            52
+          ]
+        },
+        {
+          "name": "MASK",
+          "type": "MASK",
+          "links": []
+        }
+      ],
+      "title": "Style image",
+      "properties": {
+        "Node name for S&R": "LoadImage",
+        "image": "clipspace-painted-masked-1795407933038.png [input]"
+      },
+      "widgets_values": [
+        "vlcsnap-2026-11-23-10h31m43s557.png",
+        "image"
+      ],
+      "widgets_values_named": {
+        "image": "vlcsnap-2026-11-23-10h31m43s557.png",
+        "upload": "image"
+      }
+    },
+    {
+      "id": 976,
+      "type": "ImageResizeKJv2",
+      "pos": [
+        1074.25283006712,
+        2180.7555210079727
+      ],
+      "size": [
+        270,
+        336
+      ],
+      "flags": {},
+      "order": 21,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "image",
+          "type": "IMAGE",
+          "link": 52
+        },
+        {
+          "name": "mask",
+          "shape": 7,
+          "type": "MASK",
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            98
+          ]
+        },
+        {
+          "name": "width",
+          "type": "INT",
+          "links": []
+        },
+        {
+          "name": "height",
+          "type": "INT",
+          "links": []
+        },
+        {
+          "name": "mask",
+          "type": "MASK",
+          "links": []
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "ImageResizeKJv2"
+      },
+      "widgets_values": [
+        0,
+        832,
+        "nearest-exact",
+        "resize",
+        "0, 0, 0",
+        "center",
+        32,
+        "cpu"
+      ],
+      "widgets_values_named": {
+        "width": 0,
+        "height": 832,
+        "upscale_method": "nearest-exact",
+        "keep_proportion": "resize",
+        "pad_color": "0, 0, 0",
+        "crop_position": "center",
+        "divisible_by": 32,
+        "device": "cpu"
+      }
+    },
+    {
+      "id": 977,
+      "type": "ImageResizeKJv2",
+      "pos": [
+        1080.8736862808246,
+        2611.176525831751
+      ],
+      "size": [
+        270,
+        336
+      ],
+      "flags": {},
+      "order": 22,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "image",
+          "type": "IMAGE",
+          "link": 53
+        },
+        {
+          "name": "mask",
+          "shape": 7,
+          "type": "MASK",
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            90
+          ]
+        },
+        {
+          "name": "width",
+          "type": "INT",
+          "links": []
+        },
+        {
+          "name": "height",
+          "type": "INT",
+          "links": []
+        },
+        {
+          "name": "mask",
+          "type": "MASK",
+          "links": []
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "ImageResizeKJv2"
+      },
+      "widgets_values": [
+        0,
+        832,
+        "nearest-exact",
+        "resize",
+        "0, 0, 0",
+        "center",
+        32,
+        "cpu"
+      ],
+      "widgets_values_named": {
+        "width": 0,
+        "height": 832,
+        "upscale_method": "nearest-exact",
+        "keep_proportion": "resize",
+        "pad_color": "0, 0, 0",
+        "crop_position": "center",
+        "divisible_by": 32,
+        "device": "cpu"
+      }
+    },
+    {
+      "id": 978,
+      "type": "LoadImage",
+      "pos": [
+        656.486651274513,
+        2611.176632148071
+      ],
+      "size": [
+        282.798828125,
+        314
+      ],
+      "flags": {},
+      "order": 12,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            53
+          ]
+        },
+        {
+          "name": "MASK",
+          "type": "MASK",
+          "links": []
+        }
+      ],
+      "title": "Style image",
+      "properties": {
+        "Node name for S&R": "LoadImage",
+        "image": "clipspace-painted-masked-1795407933038.png [input]"
+      },
+      "widgets_values": [
+        "vlcsnap-2026-11-23-09h49m00s701.png",
+        "image"
+      ],
+      "widgets_values_named": {
+        "image": "vlcsnap-2026-11-23-09h49m00s701.png",
+        "upload": "image"
+      }
+    },
+    {
+      "id": 982,
+      "type": "PrimitiveStringMultiline",
+      "pos": [
+        117.93610048881801,
+        2421.021877452818
+      ],
+      "size": [
+        400,
+        200
+      ],
+      "flags": {},
+      "order": 13,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "STRING",
+          "type": "STRING",
+          "links": []
+        }
+      ],
+      "title": "Video prompt",
+      "properties": {
+        "Node name for S&R": "PrimitiveStringMultiline"
+      },
+      "widgets_values": [
+        "integrated_multimodal_description: A medium shot captures a man sitting on a roller coaster riding through the city. two other people a girl with long hair and a child holding  a lollipop is sitting behind him in the next roller coaster cart. Camera is a drone shot that follow them closely. as the should with excitement, as the roller coaster takes twists and wild turns between the tall gigantic city buildings."
+      ],
+      "widgets_values_named": {
+        "value": "integrated_multimodal_description: A medium shot captures a man sitting on a roller coaster riding through the city. two other people a girl with long hair and a child holding  a lollipop is sitting behind him in the next roller coaster cart. Camera is a drone shot that follow them closely. as the should with excitement, as the roller coaster takes twists and wild turns between the tall gigantic city buildings."
+      }
+    },
+    {
+      "id": 983,
+      "type": "AshMoTVH3SharedAttentionAdvanced",
+      "pos": [
+        1962.3400390625002,
+        130
+      ],
+      "size": [
+        355.851171875,
+        666
+      ],
+      "flags": {},
+      "order": 31,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 95
+        },
+        {
+          "name": "vae",
+          "type": "VAE",
+          "link": 69
+        },
+        {
+          "name": "style_image",
+          "type": "IMAGE",
+          "link": 70
+        },
+        {
+          "name": "style_prompt",
+          "shape": 7,
+          "type": "CONDITIONING",
+          "link": 79
+        },
+        {
+          "name": "addons",
+          "shape": 7,
+          "type": "ASHMOTV_H3_SA_ADDONS,H3_SA_ADDONS_V026",
+          "link": 87
+        },
+        {
+          "name": "width",
+          "type": "INT",
+          "widget": {
+            "name": "width"
+          },
+          "link": 72
+        },
+        {
+          "name": "height",
+          "type": "INT",
+          "widget": {
+            "name": "height"
+          },
+          "link": 73
+        }
+      ],
+      "outputs": [
+        {
+          "name": "MODEL",
+          "type": "MODEL",
+          "links": [
+            74
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "AshMoTVH3SharedAttentionAdvanced"
+      },
+      "widgets_values": [
+        0,
+        0,
+        "keep aspect",
+        "fixed",
+        0.25,
+        0.36,
+        0,
+        1,
+        0,
+        0.1,
+        1.4,
+        1.6,
+        2.5,
+        1,
+        1,
+        "every_frame",
+        0.31,
+        0,
+        "0-999",
+        0,
+        0.75,
+        "cond_and_uncond",
+        true
+      ],
+      "widgets_values_named": {
+        "width": 0,
+        "height": 0,
+        "fit": "keep aspect",
+        "share_mode": "fixed",
+        "ref_share_start": 0.25,
+        "ref_share_end": 0.36,
+        "ref_bias": 0,
+        "guidance": 1,
+        "high_scale_start": 0,
+        "high_scale_end": 0.1,
+        "low_scale_start": 1.4,
+        "low_scale_end": 1.6,
+        "beta": 2.5,
+        "time_scale": 1,
+        "nope_scale": 1,
+        "time_mode": "every_frame",
+        "ref_sigma_scale": 0.31,
+        "ref_seed": 0,
+        "blocks": "0-999",
+        "start_percent": 0,
+        "end_percent": 0.75,
+        "apply_to": "cond_and_uncond",
+        "debug": true
+      }
+    },
+    {
+      "id": 984,
+      "type": "AshMoTVH3StyleTokensAdvanced",
+      "pos": [
+        1935.3859500048634,
+        884.9215404612236
+      ],
+      "size": [
+        431.72630212818285,
+        440.07440243212613
+      ],
+      "flags": {},
+      "order": 30,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "clip",
+          "type": "CLIP",
+          "link": 75
+        },
+        {
+          "name": "style_image",
+          "type": "IMAGE",
+          "link": 76
+        },
+        {
+          "name": "positive",
+          "shape": 7,
+          "type": "CONDITIONING",
+          "link": 77
+        },
+        {
+          "name": "style_image_2",
+          "shape": 7,
+          "type": "IMAGE",
+          "link": null
+        },
+        {
+          "name": "style_image_3",
+          "shape": 7,
+          "type": "IMAGE",
+          "link": null
+        },
+        {
+          "name": "addons",
+          "shape": 7,
+          "type": "ASHMOTV_H3_ST_ADDONS,H3_ST_ADDONS_V026",
+          "link": 83
+        }
+      ],
+      "outputs": [
+        {
+          "name": "positive",
+          "type": "CONDITIONING",
+          "links": [
+            78
+          ]
+        },
+        {
+          "name": "style_prompt",
+          "type": "CONDITIONING",
+          "links": [
+            79
+          ]
+        },
+        {
+          "name": "inspect",
+          "type": "ASHMOTV_H3_ST_INSPECT",
+          "links": null
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "AshMoTVH3StyleTokensAdvanced"
+      },
+      "widgets_values": [
+        "image tokens",
+        "before prompt",
+        448,
+        "Every frame of the video is drawn in exactly the art style of this picture: the same medium and technique, the same line quality and outlines, the same colour palette, the same shading and the same paper and print texture. The people, the vehicles and the buildings are all rendered in this picture's art style, not as a photograph.",
+        0,
+        0,
+        true,
+        false
+      ],
+      "widgets_values_named": {
+        "merge": "image tokens",
+        "placement": "before prompt",
+        "token_side": 448,
+        "probe_text": "Every frame of the video is drawn in exactly the art style of this picture: the same medium and technique, the same line quality and outlines, the same colour palette, the same shading and the same paper and print texture. The people, the vehicles and the buildings are all rendered in this picture's art style, not as a photograph.",
+        "style_start": 0,
+        "scramble": 0,
+        "drop_sink": true,
+        "debug": false
+      }
+    },
+    {
+      "id": 985,
+      "type": "AshMoTVH3STAutoCaptionVLM",
+      "pos": [
+        1058.7743028425352,
+        1143.6939407845668
+      ],
+      "size": [
+        400,
+        412
+      ],
+      "flags": {},
+      "order": 25,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "vlm_clip",
+          "type": "CLIP",
+          "link": 80
+        },
+        {
+          "name": "style_image",
+          "type": "IMAGE",
+          "link": 81
+        },
+        {
+          "name": "subject_mask",
+          "shape": 7,
+          "type": "MASK",
+          "link": 99
+        },
+        {
+          "name": "addons",
+          "shape": 7,
+          "type": "ASHMOTV_H3_ST_ADDONS,H3_ST_ADDONS_V026",
+          "link": 84
+        }
+      ],
+      "outputs": [
+        {
+          "name": "addons",
+          "type": "ASHMOTV_H3_ST_ADDONS",
+          "links": [
+            83
+          ]
+        },
+        {
+          "name": "caption",
+          "type": "STRING",
+          "links": [
+            82
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "AshMoTVH3STAutoCaptionVLM"
+      },
+      "widgets_values": [
+        "animation & craft physics",
+        "auto (image + probe)",
+        true,
+        "hide_masked",
+        false,
+        "Describe ONLY the artistic medium, physical craft or material, line quality, brushwork or surface texture, shading technique, colour palette, and lighting of this image in 1 to 2 concise sentences. Do NOT mention any people, faces, characters, animals, objects, clothing, poses, or scene content. Write a single plain paragraph with no headings, bullet points, or preamble.",
+        448,
+        160,
+        false,
+        1.1,
+        false,
+        true
+      ],
+      "widgets_values_named": {
+        "caption_focus": "animation & craft physics",
+        "merge_mode": "auto (image + probe)",
+        "apply_mask": true,
+        "mask_mode": "hide_masked",
+        "multi_frame": false,
+        "instruction": "Describe ONLY the artistic medium, physical craft or material, line quality, brushwork or surface texture, shading technique, colour palette, and lighting of this image in 1 to 2 concise sentences. Do NOT mention any people, faces, characters, animals, objects, clothing, poses, or scene content. Write a single plain paragraph with no headings, bullet points, or preamble.",
+        "max_side": 448,
+        "max_length": 160,
+        "do_sample": false,
+        "repetition_penalty": 1.1,
+        "thinking": false,
+        "unload_after": true
+      }
+    },
+    {
+      "id": 986,
+      "type": "AshMoTVH3STSubjectRemoval",
+      "pos": [
+        631.0216770798319,
+        1204.620353298786
+      ],
+      "size": [
+        354.49765625,
+        198
+      ],
+      "flags": {},
+      "order": 14,
+      "mode": 4,
+      "inputs": [
+        {
+          "name": "subject_mask",
+          "shape": 7,
+          "type": "MASK",
+          "link": null
+        },
+        {
+          "name": "addons",
+          "shape": 7,
+          "type": "ASHMOTV_H3_ST_ADDONS,H3_ST_ADDONS_V026",
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "addons",
+          "type": "ASHMOTV_H3_ST_ADDONS",
+          "links": [
+            84
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "AshMoTVH3STSubjectRemoval"
+      },
+      "widgets_values": [
+        8,
+        0.5,
+        0,
+        "woman, bokeh",
+        1.2,
+        1
+      ],
+      "widgets_values_named": {
+        "svd_keep_rank": 8,
+        "svd_tail_decay": 0.5,
+        "vision_mean_mix": 0,
+        "drop_subject_text": "woman, bokeh",
+        "drop_subject_strength": 1.2,
+        "subject_mask_strength": 1
+      }
+    },
+    {
+      "id": 987,
+      "type": "AshMoTVH3SAHeadProfile",
+      "pos": [
+        1116.799639504809,
+        1731.2259327191666
+      ],
+      "size": [
+        329.744140625,
+        318
+      ],
+      "flags": {},
+      "order": 15,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "head_profile_path",
+          "shape": 7,
+          "type": "STRING",
+          "link": null
+        },
+        {
+          "name": "addons",
+          "shape": 7,
+          "type": "ASHMOTV_H3_SA_ADDONS,H3_SA_ADDONS_V026",
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "addons",
+          "type": "ASHMOTV_H3_SA_ADDONS",
+          "links": [
+            86
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "AshMoTVH3SAHeadProfile"
+      },
+      "widgets_values": [
+        "style (keep style, drop subject)",
+        "h3_probe_avg.json",
+        "content_heads",
+        0.6,
+        true,
+        "off",
+        1,
+        0.65,
+        false,
+        1.5,
+        0.45
+      ],
+      "widgets_values_named": {
+        "polarity": "style (keep style, drop subject)",
+        "head_profile": "h3_probe_avg.json",
+        "head_pic_gate_mode": "content_heads",
+        "head_pic_keep_frac": 0.6,
+        "head_pic_gate_text": true,
+        "head_stream_mode": "off",
+        "head_stream_strength": 1,
+        "head_stream_keep_frac": 0.65,
+        "head_stream_preserve_share": false,
+        "head_stream_max_mult": 1.5,
+        "head_max_share": 0.45
+      }
+    },
+    {
+      "id": 988,
+      "type": "AshMoTVH3SAAntiLeak",
+      "pos": [
+        1470.3493178031463,
+        1692.0968720779551
+      ],
+      "size": [
+        308.983984375,
+        198
+      ],
+      "flags": {},
+      "order": 23,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "subject_mask",
+          "shape": 7,
+          "type": "MASK",
+          "link": 85
+        },
+        {
+          "name": "addons",
+          "shape": 7,
+          "type": "ASHMOTV_H3_SA_ADDONS,H3_SA_ADDONS_V026",
+          "link": 86
+        }
+      ],
+      "outputs": [
+        {
+          "name": "addons",
+          "type": "ASHMOTV_H3_SA_ADDONS",
+          "links": [
+            87
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "AshMoTVH3SAAntiLeak"
+      },
+      "widgets_values": [
+        0,
+        0.6,
+        1,
+        1,
+        "hide_masked",
+        -10000
+      ],
+      "widgets_values_named": {
+        "v_shuffle": 0,
+        "v_shuffle_end": 0.6,
+        "ref_temp_start": 1,
+        "ref_temp_end": 1,
+        "mask_mode": "hide_masked",
+        "subject_mask_bias": -10000
+      }
+    },
+    {
+      "id": 989,
+      "type": "AshMoTVH3SAExtraStyles",
+      "pos": [
+        711.7171876431375,
+        1830.51838983387
+      ],
+      "size": [
+        323.5787109375,
+        146
+      ],
+      "flags": {},
+      "order": 27,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "style_image_2",
+          "shape": 7,
+          "type": "IMAGE",
+          "link": 90
+        },
+        {
+          "name": "style_image_3",
+          "shape": 7,
+          "type": "IMAGE",
+          "link": 98
+        },
+        {
+          "name": "addons",
+          "shape": 7,
+          "type": "ASHMOTV_H3_SA_ADDONS,H3_SA_ADDONS_V026",
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "addons",
+          "type": "ASHMOTV_H3_SA_ADDONS",
+          "links": []
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "AshMoTVH3SAExtraStyles"
+      },
+      "widgets_values": [
+        1,
+        2,
+        1
+      ],
+      "widgets_values_named": {
+        "style_weight_1": 1,
+        "style_weight_2": 2,
+        "style_weight_3": 1
+      }
+    },
+    {
+      "id": 990,
+      "type": "LoraLoaderModelOnly",
+      "pos": [
+        1382.0599873840486,
+        -35.79537191720321
+      ],
+      "size": [
+        270,
+        82
+      ],
+      "flags": {},
+      "order": 28,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 94
+        }
+      ],
+      "outputs": [
+        {
+          "name": "MODEL",
+          "type": "MODEL",
+          "links": [
+            95
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "LoraLoaderModelOnly"
+      },
+      "widgets_values": [
+        "Minimax\\pika_h3_flex_ref2va_v1_avg_rank_55_bf16.safetensors",
+        1
+      ],
+      "widgets_values_named": {
+        "lora_name": "Minimax\\pika_h3_flex_ref2va_v1_avg_rank_55_bf16.safetensors",
+        "strength_model": 1
+      }
+    },
+    {
+      "id": 991,
+      "type": "MaskPreview",
+      "pos": [
+        471.4172825852961,
+        1460.3168488028512
+      ],
+      "size": [
+        140,
+        246
+      ],
+      "flags": {},
+      "order": 20,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "mask",
+          "type": "MASK",
+          "link": 96
+        }
+      ],
+      "outputs": [
+        {
+          "name": "mask",
+          "type": "MASK",
+          "links": null
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "MaskPreview"
+      }
+    },
+    {
+      "id": 992,
+      "type": "PrimitiveStringMultiline",
+      "pos": [
+        -295.8181786074968,
+        2417.9768522370023
+      ],
+      "size": [
+        400,
+        200
+      ],
+      "flags": {},
+      "order": 16,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "STRING",
+          "type": "STRING",
+          "links": []
+        }
+      ],
+      "title": "Video prompt",
+      "properties": {
+        "Node name for S&R": "PrimitiveStringMultiline"
+      },
+      "widgets_values": [
+        "integrated_multimodal_description: [Shot 1] A basketball player wearing a  T-shirt with number07 and shorts, intercepts a pass at midcourt. the player reaches forward, catches the ball cleanly, and turns toward the basket. the player takes one fast dribble and accelerates into open court. Stadium filled with crowd cheering. "
+      ],
+      "widgets_values_named": {
+        "value": "integrated_multimodal_description: [Shot 1] A basketball player wearing a  T-shirt with number07 and shorts, intercepts a pass at midcourt. the player reaches forward, catches the ball cleanly, and turns toward the basket. the player takes one fast dribble and accelerates into open court. Stadium filled with crowd cheering. "
+      }
+    },
+    {
+      "id": 993,
+      "type": "PrimitiveStringMultiline",
+      "pos": [
+        -302.6754349280988,
+        2171.2095119947553
+      ],
+      "size": [
+        400,
+        200
+      ],
+      "flags": {},
+      "order": 17,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "STRING",
+          "type": "STRING",
+          "links": []
+        }
+      ],
+      "title": "Video prompt",
+      "properties": {
+        "Node name for S&R": "PrimitiveStringMultiline"
+      },
+      "widgets_values": [
+        "integrated_multimodal_description: [Shot 1] A basketball player wearing a  T-shirt with number07 and shorts, intercepts a pass at midcourt. From 00:00.000 to 00:00.700, the player reaches forward, catches the ball cleanly, and turns toward the basket. From 00:00.700 to 00:01.300, the player takes one fast dribble and accelerates into open court.\n\n[Shot 2] At 00:01.300, the shot cuts to the player approaching the basket with the ball. From 00:01.300 to 00:02.100, the player takes two long steps and jumps toward the rim. From 00:02.100 to 00:02.500, the player completes a one-handed dunk and the rim shakes as the ball passes through the net. From 00:02.500 to 00:03.000, the player lands under the basket, turns toward the court, and the ball bounces once on the floor.\n\noverall_soundscape: Sneakers squeak during the interception, turn, and acceleration. The basketball makes one dribble before the cut. The dunk produces a strong rim impact and net snap, followed by a brief crowd roar and one ball bounce.\n\nnon_diegetic_music: N/A"
+      ],
+      "widgets_values_named": {
+        "value": "integrated_multimodal_description: [Shot 1] A basketball player wearing a  T-shirt with number07 and shorts, intercepts a pass at midcourt. From 00:00.000 to 00:00.700, the player reaches forward, catches the ball cleanly, and turns toward the basket. From 00:00.700 to 00:01.300, the player takes one fast dribble and accelerates into open court.\n\n[Shot 2] At 00:01.300, the shot cuts to the player approaching the basket with the ball. From 00:01.300 to 00:02.100, the player takes two long steps and jumps toward the rim. From 00:02.100 to 00:02.500, the player completes a one-handed dunk and the rim shakes as the ball passes through the net. From 00:02.500 to 00:03.000, the player lands under the basket, turns toward the court, and the ball bounces once on the floor.\n\noverall_soundscape: Sneakers squeak during the interception, turn, and acceleration. The basketball makes one dribble before the cut. The dunk produces a strong rim impact and net snap, followed by a brief crowd roar and one ball bounce.\n\nnon_diegetic_music: N/A"
+      }
+    }
+  ],
+  "links": [
+    [
+      1,
+      125,
+      0,
+      121,
+      0,
+      "LATENT"
+    ],
+    [
+      2,
+      120,
+      0,
+      121,
+      1,
+      "VAE"
+    ],
+    [
+      3,
+      125,
+      0,
+      122,
+      0,
+      "LATENT"
+    ],
+    [
+      4,
+      119,
+      0,
+      122,
+      1,
+      "VAE"
+    ],
+    [
+      5,
+      381,
+      0,
+      124,
+      0,
+      "MODEL"
+    ],
+    [
+      6,
+      129,
+      0,
+      125,
+      0,
+      "NOISE"
+    ],
+    [
+      7,
+      126,
+      0,
+      125,
+      1,
+      "GUIDER"
+    ],
+    [
+      8,
+      123,
+      0,
+      125,
+      2,
+      "SAMPLER"
+    ],
+    [
+      9,
+      124,
+      0,
+      125,
+      3,
+      "SIGMAS"
+    ],
+    [
+      10,
+      136,
+      1,
+      125,
+      4,
+      "LATENT"
+    ],
+    [
+      11,
+      381,
+      0,
+      126,
+      0,
+      "MODEL"
+    ],
+    [
+      14,
+      399,
+      1,
+      136,
+      8,
+      "INT"
+    ],
+    [
+      15,
+      399,
+      2,
+      136,
+      9,
+      "INT"
+    ],
+    [
+      16,
+      128,
+      0,
+      136,
+      0,
+      "CLIP"
+    ],
+    [
+      17,
+      119,
+      0,
+      136,
+      1,
+      "VAE"
+    ],
+    [
+      18,
+      120,
+      0,
+      136,
+      2,
+      "VAE"
+    ],
+    [
+      19,
+      122,
+      0,
+      176,
+      0,
+      "IMAGE"
+    ],
+    [
+      20,
+      121,
+      0,
+      176,
+      1,
+      "AUDIO"
+    ],
+    [
+      21,
+      127,
+      0,
+      192,
+      0,
+      "MODEL"
+    ],
+    [
+      24,
+      399,
+      0,
+      387,
+      0,
+      "IMAGE"
+    ],
+    [
+      25,
+      122,
+      0,
+      387,
+      1,
+      "IMAGE"
+    ],
+    [
+      26,
+      387,
+      0,
+      389,
+      0,
+      "IMAGE"
+    ],
+    [
+      31,
+      139,
+      0,
+      399,
+      0,
+      "IMAGE"
+    ],
+    [
+      52,
+      975,
+      0,
+      976,
+      0,
+      "IMAGE"
+    ],
+    [
+      53,
+      978,
+      0,
+      977,
+      0,
+      "IMAGE"
+    ],
+    [
+      69,
+      119,
+      0,
+      983,
+      1,
+      "VAE"
+    ],
+    [
+      70,
+      399,
+      0,
+      983,
+      2,
+      "IMAGE"
+    ],
+    [
+      72,
+      399,
+      1,
+      983,
+      5,
+      "INT"
+    ],
+    [
+      73,
+      399,
+      2,
+      983,
+      6,
+      "INT"
+    ],
+    [
+      74,
+      983,
+      0,
+      381,
+      0,
+      "MODEL"
+    ],
+    [
+      75,
+      128,
+      0,
+      984,
+      0,
+      "CLIP"
+    ],
+    [
+      76,
+      399,
+      0,
+      984,
+      1,
+      "IMAGE"
+    ],
+    [
+      77,
+      136,
+      0,
+      984,
+      2,
+      "CONDITIONING"
+    ],
+    [
+      78,
+      984,
+      0,
+      126,
+      1,
+      "CONDITIONING"
+    ],
+    [
+      79,
+      984,
+      1,
+      983,
+      3,
+      "CONDITIONING"
+    ],
+    [
+      80,
+      971,
+      0,
+      985,
+      0,
+      "CLIP"
+    ],
+    [
+      81,
+      399,
+      0,
+      985,
+      1,
+      "IMAGE"
+    ],
+    [
+      82,
+      985,
+      1,
+      972,
+      0,
+      "STRING"
+    ],
+    [
+      83,
+      985,
+      0,
+      984,
+      5,
+      "ASHMOTV_H3_ST_ADDONS"
+    ],
+    [
+      84,
+      986,
+      0,
+      985,
+      3,
+      "ASHMOTV_H3_ST_ADDONS"
+    ],
+    [
+      85,
+      139,
+      1,
+      988,
+      0,
+      "MASK"
+    ],
+    [
+      86,
+      987,
+      0,
+      988,
+      1,
+      "ASHMOTV_H3_SA_ADDONS"
+    ],
+    [
+      87,
+      988,
+      0,
+      983,
+      4,
+      "ASHMOTV_H3_SA_ADDONS"
+    ],
+    [
+      90,
+      977,
+      0,
+      989,
+      0,
+      "IMAGE"
+    ],
+    [
+      93,
+      392,
+      0,
+      136,
+      7,
+      "STRING"
+    ],
+    [
+      94,
+      378,
+      0,
+      990,
+      0,
+      "MODEL"
+    ],
+    [
+      95,
+      990,
+      0,
+      983,
+      0,
+      "MODEL"
+    ],
+    [
+      96,
+      139,
+      1,
+      991,
+      0,
+      "MASK"
+    ],
+    [
+      98,
+      976,
+      0,
+      989,
+      1,
+      "IMAGE"
+    ],
+    [
+      99,
+      139,
+      1,
+      985,
+      2,
+      "MASK"
+    ],
+    [
+      22,
+      192,
+      0,
+      378,
+      0,
+      "MODEL"
+    ]
+  ],
+  "groups": [],
+  "config": {},
+  "extra": {
+    "ds": {
+      "scale": 0.6934334949444003,
+      "offset": [
+        -2984.514704046577,
+        202.39015211316627
+      ]
+    },
+    "frontendVersion": "1.58.5",
+    "VHS_latentpreview": false,
+    "VHS_latentpreviewrate": 0,
+    "VHS_MetadataImage": true,
+    "VHS_KeepIntermediate": true
+  },
+  "version": 0.4
+}

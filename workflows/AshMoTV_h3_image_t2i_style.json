@@ -1,0 +1,1803 @@
+{
+  "id": "1a0ac210-7cc4-44e6-a343-a9d97c0dd548",
+  "revision": 0,
+  "last_node_id": 103,
+  "last_link_id": 67,
+  "nodes": [
+    {
+      "id": 1,
+      "type": "UNETLoader",
+      "pos": [
+        100,
+        130
+      ],
+      "size": [
+        270,
+        82
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "MODEL",
+          "type": "MODEL",
+          "links": [
+            1
+          ]
+        }
+      ],
+      "title": "Load H3-Image Model",
+      "properties": {
+        "Node name for S&R": "UNETLoader"
+      },
+      "widgets_values": [
+        "minimax_h3_image_pruned_int8_convrot.safetensors",
+        "default"
+      ],
+      "widgets_values_named": {
+        "unet_name": "minimax_h3_image_pruned_int8_convrot.safetensors",
+        "weight_dtype": "default"
+      }
+    },
+    {
+      "id": 2,
+      "type": "ModelAttentionBackend",
+      "pos": [
+        482.798828125,
+        130
+      ],
+      "size": [
+        272.9029296875,
+        58
+      ],
+      "flags": {},
+      "order": 10,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 1
+        }
+      ],
+      "outputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "links": [
+            58
+          ]
+        }
+      ],
+      "title": "Attention Backend (Comfy Kitchen)",
+      "properties": {
+        "Node name for S&R": "ModelAttentionBackend"
+      },
+      "widgets_values": [
+        "comfy kitchen attention"
+      ],
+      "widgets_values_named": {
+        "attention": "comfy kitchen attention"
+      }
+    },
+    {
+      "id": 3,
+      "type": "VAELoader",
+      "pos": [
+        100,
+        342
+      ],
+      "size": [
+        270,
+        58
+      ],
+      "flags": {},
+      "order": 1,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "VAE",
+          "type": "VAE",
+          "links": [
+            3,
+            18,
+            59
+          ]
+        }
+      ],
+      "title": "Load H3-Image VAE",
+      "properties": {
+        "Node name for S&R": "VAELoader"
+      },
+      "widgets_values": [
+        "minimax_h3_image_vae_fp16.safetensors"
+      ],
+      "widgets_values_named": {
+        "vae_name": "minimax_h3_image_vae_fp16.safetensors"
+      }
+    },
+    {
+      "id": 5,
+      "type": "CLIPLoader",
+      "pos": [
+        100.26091219631327,
+        478.27365825583126
+      ],
+      "size": [
+        270,
+        106
+      ],
+      "flags": {},
+      "order": 2,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "CLIP",
+          "type": "CLIP",
+          "links": [
+            2,
+            6
+          ]
+        }
+      ],
+      "title": "Load H3 CLIP (Qwen3-VL-32B)",
+      "properties": {
+        "Node name for S&R": "CLIPLoader"
+      },
+      "widgets_values": [
+        "qwen3vl_32b_minimax_h3_int8_convrot.safetensors",
+        "minimax",
+        "default"
+      ],
+      "widgets_values_named": {
+        "clip_name": "qwen3vl_32b_minimax_h3_int8_convrot.safetensors",
+        "type": "minimax",
+        "device": "default"
+      }
+    },
+    {
+      "id": 6,
+      "type": "CLIPLoader",
+      "pos": [
+        -30.451290340454115,
+        683.058744829773
+      ],
+      "size": [
+        283.50546875,
+        106
+      ],
+      "flags": {},
+      "order": 3,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "CLIP",
+          "type": "CLIP",
+          "links": [
+            4
+          ]
+        }
+      ],
+      "title": "Load VLM Captioner (Qwen3-VL-4B)",
+      "properties": {
+        "Node name for S&R": "CLIPLoader"
+      },
+      "widgets_values": [
+        "qwen3vl_4b_bf16.safetensors",
+        "krea2",
+        "default"
+      ],
+      "widgets_values_named": {
+        "clip_name": "qwen3vl_4b_bf16.safetensors",
+        "type": "krea2",
+        "device": "default"
+      }
+    },
+    {
+      "id": 10,
+      "type": "LoadImage",
+      "pos": [
+        -277.6973214268595,
+        890.064102175272
+      ],
+      "size": [
+        282.798828125,
+        314.0000000000001
+      ],
+      "flags": {},
+      "order": 4,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            49
+          ]
+        },
+        {
+          "name": "MASK",
+          "type": "MASK",
+          "links": [
+            65,
+            66
+          ]
+        }
+      ],
+      "title": "Load Style Image",
+      "properties": {
+        "Node name for S&R": "LoadImage",
+        "image": "clipspace-painted-masked-1796711372101.png [input]"
+      },
+      "widgets_values": [
+        "63a003310f9c7b785b4be62476eeedf8.jpg",
+        "image"
+      ],
+      "widgets_values_named": {
+        "image": "63a003310f9c7b785b4be62476eeedf8.jpg",
+        "upload": "image"
+      }
+    },
+    {
+      "id": 11,
+      "type": "AshMoTVH3PromptBuilder",
+      "pos": [
+        74.26653400379001,
+        932.664257718539
+      ],
+      "size": [
+        428.9758375414664,
+        336.64316501234407
+      ],
+      "flags": {},
+      "order": 5,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "style_caption",
+          "shape": 7,
+          "type": "STRING",
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "prompt",
+          "type": "STRING",
+          "links": [
+            21
+          ]
+        }
+      ],
+      "title": "Prompt Builder (H3-Image T2I)",
+      "properties": {
+        "Node name for S&R": "AshMoTVH3PromptBuilder"
+      },
+      "widgets_values": [
+        "H3-Image T2I Style",
+        "In the vacuum of deep space, a dense, rapidly spinning neutron star wrapped in visible arcs of violet magnetic plasma orbits a bloated, dying red giant star, siphoning a continuous ribbon of incandescent stellar gas across the void. the magnetic field lines snap and reconnect in a blinding burst of ultraviolet light, hurling a symmetrical ring of glowing heavy-element debris outward through the surrounding nebula dust.\n",
+        "",
+        true
+      ],
+      "widgets_values_named": {
+        "mode": "H3-Image T2I Style",
+        "scene_or_subject": "In the vacuum of deep space, a dense, rapidly spinning neutron star wrapped in visible arcs of violet magnetic plasma orbits a bloated, dying red giant star, siphoning a continuous ribbon of incandescent stellar gas across the void. the magnetic field lines snap and reconnect in a blinding burst of ultraviolet light, hurling a symmetrical ring of glowing heavy-element debris outward through the surrounding nebula dust.\n",
+        "extra_instructions": "",
+        "enforce_no_photo": true
+      }
+    },
+    {
+      "id": 12,
+      "type": "MiniMaxH3ImageConditioning",
+      "pos": [
+        542.487308121101,
+        283.5766992360521
+      ],
+      "size": [
+        400,
+        200
+      ],
+      "flags": {},
+      "order": 12,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "clip",
+          "type": "CLIP",
+          "link": 2
+        },
+        {
+          "name": "vae",
+          "shape": 7,
+          "type": "VAE",
+          "link": 3
+        },
+        {
+          "name": "images.image_0",
+          "shape": 7,
+          "type": "IMAGE",
+          "link": null
+        },
+        {
+          "name": "prompt",
+          "type": "STRING",
+          "widget": {
+            "name": "prompt"
+          },
+          "link": 21
+        }
+      ],
+      "outputs": [
+        {
+          "name": "positive",
+          "type": "CONDITIONING",
+          "links": [
+            8
+          ]
+        },
+        {
+          "name": "LATENT",
+          "type": "LATENT",
+          "links": [
+            16
+          ]
+        }
+      ],
+      "title": "H3-Image Conditioning (T2I)",
+      "properties": {
+        "Node name for S&R": "MiniMaxH3ImageConditioning"
+      },
+      "widgets_values": [
+        "",
+        2048,
+        2048
+      ],
+      "widgets_values_named": {
+        "prompt": "",
+        "width": 2048,
+        "height": 2048
+      }
+    },
+    {
+      "id": 20,
+      "type": "AshMoTVH3STAutoCaptionVLM",
+      "pos": [
+        544.0068600217932,
+        587.7482637218775
+      ],
+      "size": [
+        357.49871208176455,
+        482.59073467793974
+      ],
+      "flags": {},
+      "order": 14,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "vlm_clip",
+          "type": "CLIP",
+          "link": 4
+        },
+        {
+          "name": "style_image",
+          "type": "IMAGE",
+          "link": 44
+        },
+        {
+          "name": "subject_mask",
+          "shape": 7,
+          "type": "MASK",
+          "link": 65
+        },
+        {
+          "name": "addons",
+          "shape": 7,
+          "type": "ASHMOTV_H3_ST_ADDONS,H3_ST_ADDONS_V026",
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "addons",
+          "type": "ASHMOTV_H3_ST_ADDONS",
+          "links": [
+            39
+          ]
+        },
+        {
+          "name": "caption",
+          "type": "STRING",
+          "links": [
+            29
+          ]
+        }
+      ],
+      "title": "Auto Caption (VLM)",
+      "properties": {
+        "Node name for S&R": "AshMoTVH3STAutoCaptionVLM"
+      },
+      "widgets_values": [
+        "art style & medium",
+        "auto (image + probe)",
+        true,
+        "hide_masked",
+        false,
+        " Describe ONLY the artistic medium, physical craft or material, line quality, brushwork or surface texture, shading technique, colour palette, and lighting of this image in 1 to 2 concise sentences. Do NOT mention any people, faces, characters, animals, objects, clothing, poses, or scene content. Write a single plain paragraph with no headings, bullet points, or preamble.",
+        512,
+        128,
+        true,
+        1.1,
+        false,
+        true
+      ],
+      "widgets_values_named": {
+        "caption_focus": "art style & medium",
+        "merge_mode": "auto (image + probe)",
+        "apply_mask": true,
+        "mask_mode": "hide_masked",
+        "multi_frame": false,
+        "instruction": " Describe ONLY the artistic medium, physical craft or material, line quality, brushwork or surface texture, shading technique, colour palette, and lighting of this image in 1 to 2 concise sentences. Do NOT mention any people, faces, characters, animals, objects, clothing, poses, or scene content. Write a single plain paragraph with no headings, bullet points, or preamble.",
+        "max_side": 512,
+        "max_length": 128,
+        "do_sample": true,
+        "repetition_penalty": 1.1,
+        "thinking": false,
+        "unload_after": true
+      }
+    },
+    {
+      "id": 21,
+      "type": "AshMoTVH3StyleTokensSimple",
+      "pos": [
+        1333.076047224537,
+        275.2422726927342
+      ],
+      "size": [
+        261.4317416293445,
+        205.9105509304162
+      ],
+      "flags": {},
+      "order": 19,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "clip",
+          "type": "CLIP",
+          "link": 6
+        },
+        {
+          "name": "style_image",
+          "type": "IMAGE",
+          "link": 45
+        },
+        {
+          "name": "positive",
+          "shape": 7,
+          "type": "CONDITIONING",
+          "link": 8
+        },
+        {
+          "name": "addons",
+          "shape": 7,
+          "type": "ASHMOTV_H3_ST_ADDONS,H3_ST_ADDONS_V026",
+          "link": 38
+        }
+      ],
+      "outputs": [
+        {
+          "name": "positive",
+          "type": "CONDITIONING",
+          "links": [
+            64
+          ]
+        },
+        {
+          "name": "style_prompt",
+          "type": "CONDITIONING",
+          "links": [
+            61
+          ]
+        },
+        {
+          "name": "inspect",
+          "type": "ASHMOTV_H3_ST_INSPECT",
+          "links": null
+        }
+      ],
+      "title": "AshMoTV H3 Style Tokens (Simple)",
+      "properties": {
+        "Node name for S&R": "AshMoTVH3StyleTokensSimple"
+      },
+      "widgets_values": [
+        "image tokens",
+        "before prompt",
+        640,
+        0
+      ],
+      "widgets_values_named": {
+        "merge": "image tokens",
+        "placement": "before prompt",
+        "token_side": 640,
+        "style_start": 0
+      }
+    },
+    {
+      "id": 30,
+      "type": "AshMoTVH3SAOutputAdaIN",
+      "pos": [
+        614.3224212699848,
+        1283.0761222180208
+      ],
+      "size": [
+        303.425390625,
+        226
+      ],
+      "flags": {},
+      "order": 13,
+      "mode": 4,
+      "inputs": [
+        {
+          "name": "addons",
+          "shape": 7,
+          "type": "ASHMOTV_H3_SA_ADDONS,H3_SA_ADDONS_V026",
+          "link": 50
+        }
+      ],
+      "outputs": [
+        {
+          "name": "addons",
+          "type": "ASHMOTV_H3_SA_ADDONS",
+          "links": [
+            42
+          ]
+        }
+      ],
+      "title": "Output AdaIN & Colour (Preserve Luma)",
+      "properties": {
+        "Node name for S&R": "AshMoTVH3SAOutputAdaIN"
+      },
+      "widgets_values": [
+        0.4,
+        "late",
+        "whole_clip",
+        "0-49",
+        "full",
+        1,
+        "constant",
+        0
+      ],
+      "widgets_values_named": {
+        "output_adain": 0.4,
+        "output_adain_schedule": "late",
+        "output_adain_scope": "whole_clip",
+        "output_adain_blocks": "0-49",
+        "output_adain_mode": "full",
+        "color_calibration": 1,
+        "color_calibration_schedule": "constant",
+        "preserve_luma": 0
+      }
+    },
+    {
+      "id": 80,
+      "type": "RandomNoise",
+      "pos": [
+        108.44548492448774,
+        1701.622083285426
+      ],
+      "size": [
+        270,
+        82
+      ],
+      "flags": {},
+      "order": 6,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "NOISE",
+          "type": "NOISE",
+          "links": [
+            12
+          ]
+        }
+      ],
+      "title": "Noise",
+      "properties": {
+        "Node name for S&R": "RandomNoise"
+      },
+      "widgets_values": [
+        42,
+        "fixed"
+      ],
+      "widgets_values_named": {
+        "noise_seed": 42,
+        "control_after_generate": "fixed"
+      }
+    },
+    {
+      "id": 81,
+      "type": "KSamplerSelect",
+      "pos": [
+        107.57304676185326,
+        1844.6970082249493
+      ],
+      "size": [
+        270,
+        58
+      ],
+      "flags": {},
+      "order": 7,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "SAMPLER",
+          "type": "SAMPLER",
+          "links": [
+            14
+          ]
+        }
+      ],
+      "title": "Sampler (Euler)",
+      "properties": {
+        "Node name for S&R": "KSamplerSelect"
+      },
+      "widgets_values": [
+        "euler"
+      ],
+      "widgets_values_named": {
+        "sampler_name": "euler"
+      }
+    },
+    {
+      "id": 82,
+      "type": "BasicScheduler",
+      "pos": [
+        2076.153627510644,
+        404.250616728837
+      ],
+      "size": [
+        270,
+        106
+      ],
+      "flags": {},
+      "order": 23,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 37
+        }
+      ],
+      "outputs": [
+        {
+          "name": "SIGMAS",
+          "type": "SIGMAS",
+          "links": [
+            15
+          ]
+        }
+      ],
+      "title": "Scheduler (6-step PDD)",
+      "properties": {
+        "Node name for S&R": "BasicScheduler"
+      },
+      "widgets_values": [
+        "simple",
+        6,
+        1
+      ],
+      "widgets_values_named": {
+        "scheduler": "simple",
+        "steps": 6,
+        "denoise": 1
+      }
+    },
+    {
+      "id": 83,
+      "type": "BasicGuider",
+      "pos": [
+        2152.701750107644,
+        290.97564725793904
+      ],
+      "size": [
+        159.568359375,
+        46
+      ],
+      "flags": {},
+      "order": 22,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 36
+        },
+        {
+          "name": "conditioning",
+          "type": "CONDITIONING",
+          "link": 64
+        }
+      ],
+      "outputs": [
+        {
+          "name": "GUIDER",
+          "type": "GUIDER",
+          "links": [
+            13
+          ]
+        }
+      ],
+      "title": "Guider",
+      "properties": {
+        "Node name for S&R": "BasicGuider"
+      }
+    },
+    {
+      "id": 84,
+      "type": "SamplerCustomAdvanced",
+      "pos": [
+        2503.786541386868,
+        544.986711588224
+      ],
+      "size": [
+        212.3638671875,
+        106
+      ],
+      "flags": {},
+      "order": 24,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "noise",
+          "type": "NOISE",
+          "link": 12
+        },
+        {
+          "name": "guider",
+          "type": "GUIDER",
+          "link": 13
+        },
+        {
+          "name": "sampler",
+          "type": "SAMPLER",
+          "link": 14
+        },
+        {
+          "name": "sigmas",
+          "type": "SIGMAS",
+          "link": 15
+        },
+        {
+          "name": "latent_image",
+          "type": "LATENT",
+          "link": 16
+        }
+      ],
+      "outputs": [
+        {
+          "name": "output",
+          "type": "LATENT",
+          "links": [
+            17
+          ]
+        },
+        {
+          "name": "denoised_output",
+          "type": "LATENT",
+          "links": null
+        }
+      ],
+      "title": "Sample Image",
+      "properties": {
+        "Node name for S&R": "SamplerCustomAdvanced"
+      }
+    },
+    {
+      "id": 85,
+      "type": "VAEDecode",
+      "pos": [
+        2808.8422435549996,
+        597.6879136461349
+      ],
+      "size": [
+        140,
+        46
+      ],
+      "flags": {},
+      "order": 25,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "samples",
+          "type": "LATENT",
+          "link": 17
+        },
+        {
+          "name": "vae",
+          "type": "VAE",
+          "link": 18
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            55
+          ]
+        }
+      ],
+      "title": "Decode Image",
+      "properties": {
+        "Node name for S&R": "VAEDecode"
+      }
+    },
+    {
+      "id": 88,
+      "type": "PreviewAny",
+      "pos": [
+        984.2486079075114,
+        837.3622612395835
+      ],
+      "size": [
+        525.2439693450524,
+        178.34345279114655
+      ],
+      "flags": {},
+      "order": 18,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "source",
+          "type": "*",
+          "link": 29
+        }
+      ],
+      "outputs": [
+        {
+          "name": "STRING",
+          "type": "STRING",
+          "links": null
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "PreviewAny"
+      },
+      "widgets_values": [],
+      "widgets_values_named": {}
+    },
+    {
+      "id": 89,
+      "type": "ImageConcatMulti",
+      "pos": [
+        2684.954512308792,
+        711.0025121463873
+      ],
+      "size": [
+        270,
+        170
+      ],
+      "flags": {},
+      "order": 26,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "image_1",
+          "type": "IMAGE,MASK",
+          "link": 53
+        },
+        {
+          "name": "image_2",
+          "shape": 7,
+          "type": "IMAGE,MASK",
+          "link": 55
+        }
+      ],
+      "outputs": [
+        {
+          "name": "output",
+          "type": "IMAGE",
+          "links": [
+            67
+          ]
+        }
+      ],
+      "title": "Style image | video side by side",
+      "properties": {},
+      "widgets_values": [
+        2,
+        "right",
+        false,
+        null
+      ],
+      "widgets_values_named": {
+        "inputcount": 2,
+        "direction": "right",
+        "match_image_size": false,
+        "Update inputs": null
+      }
+    },
+    {
+      "id": 90,
+      "type": "AshMoTVH3STSubjectRemoval",
+      "pos": [
+        964.3862934967958,
+        560.2755823825139
+      ],
+      "size": [
+        354.49765625,
+        198
+      ],
+      "flags": {},
+      "order": 17,
+      "mode": 4,
+      "inputs": [
+        {
+          "name": "subject_mask",
+          "shape": 7,
+          "type": "MASK",
+          "link": 66
+        },
+        {
+          "name": "addons",
+          "shape": 7,
+          "type": "ASHMOTV_H3_ST_ADDONS,H3_ST_ADDONS_V026",
+          "link": 39
+        }
+      ],
+      "outputs": [
+        {
+          "name": "addons",
+          "type": "ASHMOTV_H3_ST_ADDONS",
+          "links": [
+            38
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "AshMoTVH3STSubjectRemoval"
+      },
+      "widgets_values": [
+        8,
+        0.5,
+        0,
+        "woman, face",
+        1.2,
+        1
+      ],
+      "widgets_values_named": {
+        "svd_keep_rank": 8,
+        "svd_tail_decay": 0.5,
+        "vision_mean_mix": 0,
+        "drop_subject_text": "woman, face",
+        "drop_subject_strength": 1.2,
+        "subject_mask_strength": 1
+      }
+    },
+    {
+      "id": 91,
+      "type": "AshMoTVH3SAHeadProfile",
+      "pos": [
+        1031.969641661721,
+        1120.2114985385163
+      ],
+      "size": [
+        329.744140625,
+        318
+      ],
+      "flags": {},
+      "order": 16,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "head_profile_path",
+          "shape": 7,
+          "type": "STRING",
+          "link": null
+        },
+        {
+          "name": "addons",
+          "shape": 7,
+          "type": "ASHMOTV_H3_SA_ADDONS,H3_SA_ADDONS_V026",
+          "link": 42
+        }
+      ],
+      "outputs": [
+        {
+          "name": "addons",
+          "type": "ASHMOTV_H3_SA_ADDONS",
+          "links": [
+            62
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "AshMoTVH3SAHeadProfile"
+      },
+      "widgets_values": [
+        "style (keep style, drop subject)",
+        "h3_probe_avg.json",
+        "content_heads",
+        0.6,
+        true,
+        "off",
+        1,
+        0.65,
+        false,
+        1.5,
+        0.45
+      ],
+      "widgets_values_named": {
+        "polarity": "style (keep style, drop subject)",
+        "head_profile": "h3_probe_avg.json",
+        "head_pic_gate_mode": "content_heads",
+        "head_pic_keep_frac": 0.6,
+        "head_pic_gate_text": true,
+        "head_stream_mode": "off",
+        "head_stream_strength": 1,
+        "head_stream_keep_frac": 0.65,
+        "head_stream_preserve_share": false,
+        "head_stream_max_mult": 1.5,
+        "head_max_share": 0.45
+      }
+    },
+    {
+      "id": 92,
+      "type": "ModelPreviewOverrideKJ",
+      "pos": [
+        2071.3750142352474,
+        -433.6652684029201
+      ],
+      "size": [
+        300.73055704366607,
+        619.4242541680526
+      ],
+      "flags": {},
+      "order": 21,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 63
+        },
+        {
+          "name": "vae",
+          "shape": 7,
+          "type": "VAE",
+          "link": null
+        },
+        {
+          "name": "audio_vae",
+          "shape": 7,
+          "type": "VAE",
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "MODEL",
+          "type": "MODEL",
+          "links": [
+            36,
+            37
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "ModelPreviewOverrideKJ"
+      },
+      "widgets_values": [
+        1024,
+        80,
+        true,
+        1,
+        12,
+        "taeh3.safetensors",
+        ""
+      ],
+      "widgets_values_named": {
+        "max_resolution": 1024,
+        "jpeg_quality": 80,
+        "suppress_default_preview": true,
+        "preview_frames": 1,
+        "preview_fps": 12,
+        "tiny_vae": "taeh3.safetensors",
+        "preview": ""
+      }
+    },
+    {
+      "id": 93,
+      "type": "ImageResizeKJv2",
+      "pos": [
+        2369.4173832538904,
+        713.2984263644527
+      ],
+      "size": [
+        270,
+        336
+      ],
+      "flags": {},
+      "order": 15,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "image",
+          "type": "IMAGE",
+          "link": 47
+        },
+        {
+          "name": "mask",
+          "shape": 7,
+          "type": "MASK",
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            53
+          ]
+        },
+        {
+          "name": "width",
+          "type": "INT",
+          "links": null
+        },
+        {
+          "name": "height",
+          "type": "INT",
+          "links": null
+        },
+        {
+          "name": "mask",
+          "type": "MASK",
+          "links": null
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "ImageResizeKJv2"
+      },
+      "widgets_values": [
+        2048,
+        2048,
+        "nearest-exact",
+        "resize",
+        "0, 0, 0",
+        "center",
+        2,
+        "cpu"
+      ],
+      "widgets_values_named": {
+        "width": 2048,
+        "height": 2048,
+        "upscale_method": "nearest-exact",
+        "keep_proportion": "resize",
+        "pad_color": "0, 0, 0",
+        "crop_position": "center",
+        "divisible_by": 2,
+        "device": "cpu"
+      }
+    },
+    {
+      "id": 95,
+      "type": "Reroute",
+      "pos": [
+        278.2747765801807,
+        874.3398528236986
+      ],
+      "size": [
+        75,
+        26
+      ],
+      "flags": {},
+      "order": 11,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "",
+          "type": "*",
+          "link": 49
+        }
+      ],
+      "outputs": [
+        {
+          "name": "",
+          "type": "IMAGE",
+          "links": [
+            44,
+            45,
+            47,
+            60
+          ]
+        }
+      ],
+      "properties": {
+        "showOutputText": false,
+        "horizontal": false
+      }
+    },
+    {
+      "id": 96,
+      "type": "AshMoTVH3SAStyleIDPlusPlus",
+      "pos": [
+        163.36834470385594,
+        1327.0493783184986
+      ],
+      "size": [
+        398.35703125,
+        274
+      ],
+      "flags": {},
+      "order": 8,
+      "mode": 4,
+      "inputs": [
+        {
+          "name": "addons",
+          "shape": 7,
+          "type": "ASHMOTV_H3_SA_ADDONS,H3_SA_ADDONS_V026",
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "addons",
+          "type": "ASHMOTV_H3_SA_ADDONS",
+          "links": [
+            50
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "AshMoTVH3SAStyleIDPlusPlus"
+      },
+      "widgets_values": [
+        true,
+        true,
+        16,
+        32,
+        0.2,
+        0.2,
+        "18-45",
+        1,
+        true,
+        8
+      ],
+      "widgets_values_named": {
+        "pdr_no_rope": true,
+        "acr_enabled": true,
+        "acr_kappa_q": 16,
+        "acr_kappa_s": 32,
+        "acr_lambda_self": 0.2,
+        "acr_lambda_aff": 0.2,
+        "acr_blocks": "18-45",
+        "acr_end_percent": 1,
+        "acr_temporal_neighbors": true,
+        "acr_head_chunk": 8
+      }
+    },
+    {
+      "id": 98,
+      "type": "AshMoTVH3PromptBuilder",
+      "pos": [
+        -288.84820596077464,
+        1266.654370446143
+      ],
+      "size": [
+        351.2129055023212,
+        212.01438185135066
+      ],
+      "flags": {},
+      "order": 9,
+      "mode": 4,
+      "inputs": [
+        {
+          "name": "style_caption",
+          "shape": 7,
+          "type": "STRING",
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "prompt",
+          "type": "STRING",
+          "links": []
+        }
+      ],
+      "title": "Prompt Builder (H3-Image T2I)",
+      "properties": {
+        "Node name for S&R": "AshMoTVH3PromptBuilder"
+      },
+      "widgets_values": [
+        "H3-Image T2I Style",
+        "An architectural courtyard filled with ancient bonsai trees and stone lanterns at golden hour.",
+        "",
+        true
+      ],
+      "widgets_values_named": {
+        "mode": "H3-Image T2I Style",
+        "scene_or_subject": "An architectural courtyard filled with ancient bonsai trees and stone lanterns at golden hour.",
+        "extra_instructions": "",
+        "enforce_no_photo": true
+      }
+    },
+    {
+      "id": 99,
+      "type": "AshMoTVH3SharedAttentionAdvanced",
+      "pos": [
+        1644.3726818475034,
+        244.25301685519162
+      ],
+      "size": [
+        355.851171875,
+        666
+      ],
+      "flags": {},
+      "order": 20,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 58
+        },
+        {
+          "name": "vae",
+          "type": "VAE",
+          "link": 59
+        },
+        {
+          "name": "style_image",
+          "type": "IMAGE",
+          "link": 60
+        },
+        {
+          "name": "style_prompt",
+          "shape": 7,
+          "type": "CONDITIONING",
+          "link": 61
+        },
+        {
+          "name": "addons",
+          "shape": 7,
+          "type": "ASHMOTV_H3_SA_ADDONS,H3_SA_ADDONS_V026",
+          "link": 62
+        }
+      ],
+      "outputs": [
+        {
+          "name": "MODEL",
+          "type": "MODEL",
+          "links": [
+            63
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "AshMoTVH3SharedAttentionAdvanced"
+      },
+      "widgets_values": [
+        0,
+        0,
+        "keep aspect",
+        "fixed",
+        0.28,
+        0.22,
+        0,
+        1,
+        0,
+        0,
+        1.4,
+        1.6,
+        2.5,
+        1,
+        1,
+        "every_frame",
+        0.75,
+        0,
+        "0-999",
+        0.1,
+        0.6,
+        "cond_and_uncond",
+        false
+      ],
+      "widgets_values_named": {
+        "width": 0,
+        "height": 0,
+        "fit": "keep aspect",
+        "share_mode": "fixed",
+        "ref_share_start": 0.28,
+        "ref_share_end": 0.22,
+        "ref_bias": 0,
+        "guidance": 1,
+        "high_scale_start": 0,
+        "high_scale_end": 0,
+        "low_scale_start": 1.4,
+        "low_scale_end": 1.6,
+        "beta": 2.5,
+        "time_scale": 1,
+        "nope_scale": 1,
+        "time_mode": "every_frame",
+        "ref_sigma_scale": 0.75,
+        "ref_seed": 0,
+        "blocks": "0-999",
+        "start_percent": 0.1,
+        "end_percent": 0.6,
+        "apply_to": "cond_and_uncond",
+        "debug": false
+      }
+    },
+    {
+      "id": 102,
+      "type": "SaveImageAdvanced",
+      "pos": [
+        3030.7419507148193,
+        600.2950306903588
+      ],
+      "size": [
+        270,
+        390.00000000000006
+      ],
+      "flags": {},
+      "order": 27,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "link": 67
+        }
+      ],
+      "outputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "links": null
+        }
+      ],
+      "properties": {},
+      "widgets_values": [
+        "ComfyUI",
+        "avif",
+        "auto",
+        "sRGB",
+        12,
+        "still images"
+      ],
+      "widgets_values_named": {
+        "filename_prefix": "ComfyUI",
+        "format": "avif",
+        "format.bit_depth": "auto",
+        "format.input_color_space": "sRGB",
+        "format.crf": 12,
+        "format.save_mode": "still images"
+      }
+    }
+  ],
+  "links": [
+    [
+      1,
+      1,
+      0,
+      2,
+      0,
+      "MODEL"
+    ],
+    [
+      2,
+      5,
+      0,
+      12,
+      0,
+      "CLIP"
+    ],
+    [
+      3,
+      3,
+      0,
+      12,
+      1,
+      "VAE"
+    ],
+    [
+      4,
+      6,
+      0,
+      20,
+      0,
+      "CLIP"
+    ],
+    [
+      6,
+      5,
+      0,
+      21,
+      0,
+      "CLIP"
+    ],
+    [
+      8,
+      12,
+      0,
+      21,
+      2,
+      "CONDITIONING"
+    ],
+    [
+      12,
+      80,
+      0,
+      84,
+      0,
+      "NOISE"
+    ],
+    [
+      13,
+      83,
+      0,
+      84,
+      1,
+      "GUIDER"
+    ],
+    [
+      14,
+      81,
+      0,
+      84,
+      2,
+      "SAMPLER"
+    ],
+    [
+      15,
+      82,
+      0,
+      84,
+      3,
+      "SIGMAS"
+    ],
+    [
+      16,
+      12,
+      1,
+      84,
+      4,
+      "LATENT"
+    ],
+    [
+      17,
+      84,
+      0,
+      85,
+      0,
+      "LATENT"
+    ],
+    [
+      18,
+      3,
+      0,
+      85,
+      1,
+      "VAE"
+    ],
+    [
+      21,
+      11,
+      0,
+      12,
+      3,
+      "STRING"
+    ],
+    [
+      29,
+      20,
+      1,
+      88,
+      0,
+      "STRING"
+    ],
+    [
+      36,
+      92,
+      0,
+      83,
+      0,
+      "MODEL"
+    ],
+    [
+      37,
+      92,
+      0,
+      82,
+      0,
+      "MODEL"
+    ],
+    [
+      38,
+      90,
+      0,
+      21,
+      3,
+      "ASHMOTV_H3_ST_ADDONS"
+    ],
+    [
+      39,
+      20,
+      0,
+      90,
+      1,
+      "ASHMOTV_H3_ST_ADDONS"
+    ],
+    [
+      42,
+      30,
+      0,
+      91,
+      1,
+      "ASHMOTV_H3_SA_ADDONS"
+    ],
+    [
+      44,
+      95,
+      0,
+      20,
+      1,
+      "IMAGE"
+    ],
+    [
+      45,
+      95,
+      0,
+      21,
+      1,
+      "IMAGE"
+    ],
+    [
+      47,
+      95,
+      0,
+      93,
+      0,
+      "IMAGE"
+    ],
+    [
+      49,
+      10,
+      0,
+      95,
+      0,
+      "IMAGE"
+    ],
+    [
+      50,
+      96,
+      0,
+      30,
+      0,
+      "ASHMOTV_H3_SA_ADDONS"
+    ],
+    [
+      53,
+      93,
+      0,
+      89,
+      0,
+      "IMAGE"
+    ],
+    [
+      55,
+      85,
+      0,
+      89,
+      1,
+      "IMAGE"
+    ],
+    [
+      58,
+      2,
+      0,
+      99,
+      0,
+      "MODEL"
+    ],
+    [
+      59,
+      3,
+      0,
+      99,
+      1,
+      "VAE"
+    ],
+    [
+      60,
+      95,
+      0,
+      99,
+      2,
+      "IMAGE"
+    ],
+    [
+      61,
+      21,
+      1,
+      99,
+      3,
+      "CONDITIONING"
+    ],
+    [
+      62,
+      91,
+      0,
+      99,
+      4,
+      "ASHMOTV_H3_SA_ADDONS"
+    ],
+    [
+      63,
+      99,
+      0,
+      92,
+      0,
+      "MODEL"
+    ],
+    [
+      64,
+      21,
+      0,
+      83,
+      1,
+      "CONDITIONING"
+    ],
+    [
+      65,
+      10,
+      1,
+      20,
+      2,
+      "MASK"
+    ],
+    [
+      66,
+      10,
+      1,
+      90,
+      0,
+      "MASK"
+    ],
+    [
+      67,
+      89,
+      0,
+      102,
+      0,
+      "IMAGE"
+    ]
+  ],
+  "groups": [],
+  "config": {},
+  "extra": {
+    "ds": {
+      "scale": 1.228459735736757,
+      "offset": [
+        342.5317184578988,
+        -609.6247594135258
+      ]
+    },
+    "frontendVersion": "1.58.5",
+    "VHS_latentpreview": false,
+    "VHS_latentpreviewrate": 0,
+    "VHS_MetadataImage": true,
+    "VHS_KeepIntermediate": true
+  },
+  "version": 0.4
+}
