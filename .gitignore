@@ -1,0 +1,10 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+
+# Local calibration scratch / OS artifacts
+probe_grid/
+.DS_Store
+Thumbs.db

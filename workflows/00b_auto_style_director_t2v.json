@@ -1,0 +1,353 @@
+{
+  "1": {
+    "class_type": "UNETLoader",
+    "inputs": {
+      "unet_name": "minimax_h3_ref2va_pruned_int8_convrot.safetensors",
+      "weight_dtype": "default"
+    },
+    "_meta": {
+      "title": "Load H3 Video Model"
+    }
+  },
+  "2": {
+    "class_type": "ModelAttentionBackend",
+    "inputs": {
+      "model": [
+        "1",
+        0
+      ],
+      "attention": "comfy kitchen attention"
+    },
+    "_meta": {
+      "title": "Attention Backend (Comfy Kitchen)"
+    }
+  },
+  "3": {
+    "class_type": "VAELoader",
+    "inputs": {
+      "vae_name": "minimax_h3_video_vae_int8_convrot.safetensors"
+    },
+    "_meta": {
+      "title": "Load H3 Video VAE"
+    }
+  },
+  "4": {
+    "class_type": "VAELoader",
+    "inputs": {
+      "vae_name": "minimax_h3_audio_vae_fp32.safetensors"
+    },
+    "_meta": {
+      "title": "Load H3 Audio VAE"
+    }
+  },
+  "5": {
+    "class_type": "CLIPLoader",
+    "inputs": {
+      "clip_name": "qwen3vl_32b_minimax_h3_int8_convrot.safetensors",
+      "type": "minimax",
+      "device": "default"
+    },
+    "_meta": {
+      "title": "Load H3 CLIP (Qwen3-VL-32B)"
+    }
+  },
+  "6": {
+    "class_type": "CLIPLoader",
+    "inputs": {
+      "clip_name": "qwen3vl_4b_bf16.safetensors",
+      "type": "krea2",
+      "device": "default"
+    },
+    "_meta": {
+      "title": "Load VLM Captioner (Qwen3-VL-4B, Optional)"
+    }
+  },
+  "10": {
+    "class_type": "LoadImage",
+    "inputs": {
+      "image": "style_reference.png"
+    },
+    "_meta": {
+      "title": "Load Style Reference"
+    }
+  },
+  "12": {
+    "class_type": "AshMoTVH3AutoStyleDirector",
+    "inputs": {
+      "style_image": [
+        "10",
+        0
+      ],
+      "task": "T2V Stylized Scene",
+      "style_strength": 0.65,
+      "source_lock": 0.6,
+      "attention_mode": "auto (best per style)",
+      "scene_or_subject": "A cinematic medium tracking shot moving smoothly along a sunlit harbor with wooden sailboats.",
+      "vlm_clip": [
+        "6",
+        0
+      ],
+      "max_side": 832,
+      "style_mask_mode": "keep_masked_only (foreground mask)",
+      "auto_prep_style": true,
+      "auto_bg_mask": true,
+      "style_type": "auto (VLM)"
+    },
+    "_meta": {
+      "title": "AshMoTV H3 Auto Style Director (3-Control Planner)"
+    }
+  },
+  "13": {
+    "class_type": "PreviewAny",
+    "inputs": {
+      "source": [
+        "12",
+        7
+      ]
+    },
+    "_meta": {
+      "title": "Auto Director Plan Report"
+    }
+  },
+  "15": {
+    "class_type": "MiniMaxH3ReferenceToVideo",
+    "inputs": {
+      "clip": [
+        "5",
+        0
+      ],
+      "vae": [
+        "3",
+        0
+      ],
+      "audio_vae": [
+        "4",
+        0
+      ],
+      "prompt": [
+        "12",
+        3
+      ],
+      "width": [
+        "12",
+        4
+      ],
+      "height": [
+        "12",
+        5
+      ],
+      "length": [
+        "12",
+        6
+      ],
+      "ref_image_size": "match"
+    },
+    "_meta": {
+      "title": "H3 Reference to Video (T2V)"
+    }
+  },
+  "22": {
+    "class_type": "AshMoTVH3StyleTokensSimple",
+    "inputs": {
+      "clip": [
+        "5",
+        0
+      ],
+      "style_image": [
+        "12",
+        2
+      ],
+      "positive": [
+        "15",
+        0
+      ],
+      "merge": "image tokens + probe text",
+      "placement": "before prompt",
+      "token_side": 448,
+      "addons": [
+        "12",
+        1
+      ],
+      "style_start": 0.0
+    },
+    "_meta": {
+      "title": "AshMoTV H3 Style Tokens (Auto-Configured)"
+    }
+  },
+  "32": {
+    "class_type": "AshMoTVH3SharedAttentionSimple",
+    "inputs": {
+      "model": [
+        "2",
+        0
+      ],
+      "vae": [
+        "3",
+        0
+      ],
+      "style_image": [
+        "12",
+        2
+      ],
+      "style_prompt": [
+        "22",
+        1
+      ],
+      "width": 0,
+      "height": 0,
+      "fit": "keep aspect",
+      "ref_share_start": 0.2,
+      "ref_share_end": 0.25,
+      "high_scale_start": 0.0,
+      "high_scale_end": 0.1,
+      "low_scale_start": 1.4,
+      "low_scale_end": 1.6,
+      "ref_sigma_scale": 0.75,
+      "blocks": "0-999",
+      "start_percent": 0.05,
+      "addons": [
+        "12",
+        0
+      ],
+      "end_percent": 1.0
+    },
+    "_meta": {
+      "title": "AshMoTV H3 Shared Attention (Auto-Configured)"
+    }
+  },
+  "80": {
+    "class_type": "RandomNoise",
+    "inputs": {
+      "noise_seed": 42
+    },
+    "_meta": {
+      "title": "Noise"
+    }
+  },
+  "81": {
+    "class_type": "KSamplerSelect",
+    "inputs": {
+      "sampler_name": "res_multistep"
+    },
+    "_meta": {
+      "title": "Sampler"
+    }
+  },
+  "82": {
+    "class_type": "BasicScheduler",
+    "inputs": {
+      "model": [
+        "32",
+        0
+      ],
+      "scheduler": "simple",
+      "steps": 20,
+      "denoise": 1.0
+    },
+    "_meta": {
+      "title": "Scheduler"
+    }
+  },
+  "83": {
+    "class_type": "BasicGuider",
+    "inputs": {
+      "model": [
+        "32",
+        0
+      ],
+      "conditioning": [
+        "22",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "Guider"
+    }
+  },
+  "84": {
+    "class_type": "SamplerCustomAdvanced",
+    "inputs": {
+      "noise": [
+        "80",
+        0
+      ],
+      "guider": [
+        "83",
+        0
+      ],
+      "sampler": [
+        "81",
+        0
+      ],
+      "sigmas": [
+        "82",
+        0
+      ],
+      "latent_image": [
+        "15",
+        1
+      ]
+    },
+    "_meta": {
+      "title": "Sample Video"
+    }
+  },
+  "85": {
+    "class_type": "VAEDecode",
+    "inputs": {
+      "samples": [
+        "84",
+        0
+      ],
+      "vae": [
+        "3",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "Decode Video"
+    }
+  },
+  "86": {
+    "class_type": "VAEDecodeAudio",
+    "inputs": {
+      "samples": [
+        "84",
+        0
+      ],
+      "vae": [
+        "4",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "Decode Audio"
+    }
+  },
+  "87": {
+    "class_type": "VHS_VideoCombine",
+    "inputs": {
+      "images": [
+        "85",
+        0
+      ],
+      "audio": [
+        "86",
+        0
+      ],
+      "frame_rate": 24,
+      "loop_count": 0,
+      "filename_prefix": "ashmotv_h3/00b_auto_director_t2v",
+      "format": "video/h264-mp4",
+      "pix_fmt": "yuv420p",
+      "crf": 19,
+      "save_metadata": true,
+      "trim_to_audio": false,
+      "pingpong": false,
+      "save_output": true
+    },
+    "_meta": {
+      "title": "Save Video"
+    }
+  }
+}

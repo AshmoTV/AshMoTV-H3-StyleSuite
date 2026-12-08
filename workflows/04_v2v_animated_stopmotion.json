@@ -1,0 +1,462 @@
+{
+  "1": {
+    "class_type": "UNETLoader",
+    "inputs": {
+      "unet_name": "minimax_h3_ref2va_pruned_int8_convrot.safetensors",
+      "weight_dtype": "default"
+    },
+    "_meta": {
+      "title": "Load H3 Video Model"
+    }
+  },
+  "2": {
+    "class_type": "ModelAttentionBackend",
+    "inputs": {
+      "model": [
+        "1",
+        0
+      ],
+      "attention": "comfy kitchen attention"
+    },
+    "_meta": {
+      "title": "Attention Backend (Comfy Kitchen)"
+    }
+  },
+  "3": {
+    "class_type": "VAELoader",
+    "inputs": {
+      "vae_name": "minimax_h3_video_vae_int8_convrot.safetensors"
+    },
+    "_meta": {
+      "title": "Load H3 Video VAE"
+    }
+  },
+  "4": {
+    "class_type": "VAELoader",
+    "inputs": {
+      "vae_name": "minimax_h3_audio_vae_fp32.safetensors"
+    },
+    "_meta": {
+      "title": "Load H3 Audio VAE"
+    }
+  },
+  "5": {
+    "class_type": "CLIPLoader",
+    "inputs": {
+      "clip_name": "qwen3vl_32b_minimax_h3_int8_convrot.safetensors",
+      "type": "minimax",
+      "device": "default"
+    },
+    "_meta": {
+      "title": "Load H3 CLIP (Qwen3-VL-32B)"
+    }
+  },
+  "6": {
+    "class_type": "CLIPLoader",
+    "inputs": {
+      "clip_name": "qwen3vl_4b_bf16.safetensors",
+      "type": "krea2",
+      "device": "default"
+    },
+    "_meta": {
+      "title": "Load VLM Captioner (Qwen3-VL-4B)"
+    }
+  },
+  "10": {
+    "class_type": "VHS_LoadVideo",
+    "inputs": {
+      "video": "style_clip_papercraft.mp4",
+      "force_rate": 24,
+      "custom_width": 0,
+      "custom_height": 0,
+      "frame_load_cap": 16,
+      "skip_first_frames": 0,
+      "select_every_nth": 2
+    },
+    "_meta": {
+      "title": "Load Animated Style Clip (e.g. Paper Craft / Stop-Motion)"
+    }
+  },
+  "11": {
+    "class_type": "VHS_LoadVideo",
+    "inputs": {
+      "video": "source_video.mp4",
+      "force_rate": 24,
+      "custom_width": 0,
+      "custom_height": 0,
+      "frame_load_cap": 39,
+      "skip_first_frames": 0,
+      "select_every_nth": 1
+    },
+    "_meta": {
+      "title": "Load Source Video"
+    }
+  },
+  "12": {
+    "class_type": "AshMoTVH3FrameHold",
+    "inputs": {
+      "images": [
+        "11",
+        0
+      ],
+      "hold_every": 2,
+      "start_offset": 0
+    },
+    "_meta": {
+      "title": "Frame Hold (Animate on 2s)"
+    }
+  },
+  "13": {
+    "class_type": "ImageResizeKJv2",
+    "inputs": {
+      "image": [
+        "12",
+        0
+      ],
+      "width": 0,
+      "height": 640,
+      "upscale_method": "lanczos",
+      "keep_proportion": "resize",
+      "pad_color": "0, 0, 0",
+      "crop_position": "center",
+      "divisible_by": 32,
+      "device": "cpu"
+    },
+    "_meta": {
+      "title": "Resize Source Video"
+    }
+  },
+  "14": {
+    "class_type": "AshMoTVH3PromptBuilder",
+    "inputs": {
+      "mode": "V2V Stop-Motion / Animation Craft",
+      "scene_or_subject": "the entire scene",
+      "extra_instructions": "Animated on 2s with subtle tactile stop-motion shifts.",
+      "enforce_no_photo": true
+    },
+    "_meta": {
+      "title": "Prompt Builder (Stop-Motion Craft)"
+    }
+  },
+  "15": {
+    "class_type": "MiniMaxH3ReferenceToVideo",
+    "inputs": {
+      "clip": [
+        "5",
+        0
+      ],
+      "vae": [
+        "3",
+        0
+      ],
+      "audio_vae": [
+        "4",
+        0
+      ],
+      "prompt": [
+        "14",
+        0
+      ],
+      "width": [
+        "13",
+        1
+      ],
+      "height": [
+        "13",
+        2
+      ],
+      "length": 39,
+      "ref_image_size": "match",
+      "ref_videos.ref_video_0": [
+        "13",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "H3 Reference to Video (V2V)"
+    }
+  },
+  "20": {
+    "class_type": "AshMoTVH3STAutoCaptionVLM",
+    "inputs": {
+      "vlm_clip": [
+        "6",
+        0
+      ],
+      "style_image": [
+        "10",
+        0
+      ],
+      "caption_focus": "animation & craft physics",
+      "merge_mode": "probe text (image-conditioned)",
+      "apply_mask": false,
+      "multi_frame": true,
+      "instruction": "",
+      "max_side": 512,
+      "max_length": 160,
+      "do_sample": false,
+      "repetition_penalty": 1.1,
+      "thinking": false,
+      "unload_after": true,
+      "mask_mode": "hide_masked"
+    },
+    "_meta": {
+      "title": "Auto Caption (Multi-Frame Craft Physics)"
+    }
+  },
+  "21": {
+    "class_type": "AshMoTVH3StyleTokensSimple",
+    "inputs": {
+      "clip": [
+        "5",
+        0
+      ],
+      "style_image": [
+        "10",
+        0
+      ],
+      "positive": [
+        "15",
+        0
+      ],
+      "merge": "probe text",
+      "placement": "after prompt",
+      "token_side": 448,
+      "addons": [
+        "20",
+        0
+      ],
+      "style_start": 0.0
+    },
+    "_meta": {
+      "title": "AshMoTV H3 Style Tokens (After Prompt)"
+    }
+  },
+  "30": {
+    "class_type": "AshMoTVH3SAV2VRestyle",
+    "inputs": {
+      "ref_video_end_percent": 0.32,
+      "ref_video_fade": 0.08,
+      "ref_video_blocks": "0-999",
+      "preserve_motion": 0.45,
+      "preserve_motion_end": 0.1,
+      "cut_ref_images": false,
+      "cut_ref_video_vision": true
+    },
+    "_meta": {
+      "title": "V2V Heavy Craft Preset"
+    }
+  },
+  "31": {
+    "class_type": "AshMoTVH3SAAnimatedRef",
+    "inputs": {
+      "animated_ref_mode": "cycle",
+      "animated_ref_speed": 1.0,
+      "animated_ref_offset": 0,
+      "max_ref_frames": 16,
+      "addons": [
+        "30",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "Animated Reference (Cycle)"
+    }
+  },
+  "32": {
+    "class_type": "AshMoTVH3SAOutputAdaIN",
+    "inputs": {
+      "output_adain": 0.25,
+      "output_adain_schedule": "late",
+      "output_adain_scope": "spatial_only",
+      "output_adain_blocks": "35-49",
+      "output_adain_mode": "full",
+      "color_calibration": 0.25,
+      "color_calibration_schedule": "late",
+      "preserve_luma": 0.5,
+      "addons": [
+        "31",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "Output AdaIN & Colour"
+    }
+  },
+  "33": {
+    "class_type": "AshMoTVH3SharedAttentionSimple",
+    "inputs": {
+      "model": [
+        "2",
+        0
+      ],
+      "vae": [
+        "3",
+        0
+      ],
+      "style_image": [
+        "10",
+        0
+      ],
+      "style_prompt": [
+        "21",
+        1
+      ],
+      "width": 0,
+      "height": 0,
+      "fit": "keep aspect",
+      "ref_share_start": 0.26,
+      "ref_share_end": 0.32,
+      "high_scale_start": 0.0,
+      "high_scale_end": 0.05,
+      "low_scale_start": 1.5,
+      "low_scale_end": 1.8,
+      "ref_sigma_scale": 0.75,
+      "start_percent": 0.08,
+      "addons": [
+        "32",
+        0
+      ],
+      "blocks": "0-999",
+      "end_percent": 1.0
+    },
+    "_meta": {
+      "title": "AshMoTV H3 Shared Attention (Animated Ref)"
+    }
+  },
+  "80": {
+    "class_type": "RandomNoise",
+    "inputs": {
+      "noise_seed": 42
+    },
+    "_meta": {
+      "title": "Noise"
+    }
+  },
+  "81": {
+    "class_type": "KSamplerSelect",
+    "inputs": {
+      "sampler_name": "res_multistep"
+    },
+    "_meta": {
+      "title": "Sampler"
+    }
+  },
+  "82": {
+    "class_type": "BasicScheduler",
+    "inputs": {
+      "model": [
+        "33",
+        0
+      ],
+      "scheduler": "simple",
+      "steps": 20,
+      "denoise": 1.0
+    },
+    "_meta": {
+      "title": "Scheduler"
+    }
+  },
+  "83": {
+    "class_type": "BasicGuider",
+    "inputs": {
+      "model": [
+        "33",
+        0
+      ],
+      "conditioning": [
+        "21",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "Guider"
+    }
+  },
+  "84": {
+    "class_type": "SamplerCustomAdvanced",
+    "inputs": {
+      "noise": [
+        "80",
+        0
+      ],
+      "guider": [
+        "83",
+        0
+      ],
+      "sampler": [
+        "81",
+        0
+      ],
+      "sigmas": [
+        "82",
+        0
+      ],
+      "latent_image": [
+        "15",
+        1
+      ]
+    },
+    "_meta": {
+      "title": "Sample Video"
+    }
+  },
+  "85": {
+    "class_type": "VAEDecode",
+    "inputs": {
+      "samples": [
+        "84",
+        0
+      ],
+      "vae": [
+        "3",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "Decode Video"
+    }
+  },
+  "86": {
+    "class_type": "VAEDecodeAudio",
+    "inputs": {
+      "samples": [
+        "84",
+        0
+      ],
+      "vae": [
+        "4",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "Decode Audio"
+    }
+  },
+  "87": {
+    "class_type": "VHS_VideoCombine",
+    "inputs": {
+      "images": [
+        "85",
+        0
+      ],
+      "audio": [
+        "86",
+        0
+      ],
+      "frame_rate": 24,
+      "loop_count": 0,
+      "filename_prefix": "ashmotv_h3/04_animated_stopmotion",
+      "format": "video/h264-mp4",
+      "pix_fmt": "yuv420p",
+      "crf": 19,
+      "save_metadata": true,
+      "trim_to_audio": false,
+      "pingpong": false,
+      "save_output": true
+    },
+    "_meta": {
+      "title": "Save Video"
+    }
+  }
+}

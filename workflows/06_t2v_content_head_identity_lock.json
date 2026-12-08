@@ -1,0 +1,322 @@
+{
+  "1": {
+    "class_type": "UNETLoader",
+    "inputs": {
+      "unet_name": "minimax_h3_ref2va_pruned_int8_convrot.safetensors",
+      "weight_dtype": "default"
+    },
+    "_meta": {
+      "title": "Load H3 Video Model"
+    }
+  },
+  "2": {
+    "class_type": "ModelAttentionBackend",
+    "inputs": {
+      "model": [
+        "1",
+        0
+      ],
+      "attention": "comfy kitchen attention"
+    },
+    "_meta": {
+      "title": "Attention Backend (Comfy Kitchen)"
+    }
+  },
+  "3": {
+    "class_type": "VAELoader",
+    "inputs": {
+      "vae_name": "minimax_h3_video_vae_int8_convrot.safetensors"
+    },
+    "_meta": {
+      "title": "Load H3 Video VAE"
+    }
+  },
+  "4": {
+    "class_type": "VAELoader",
+    "inputs": {
+      "vae_name": "minimax_h3_audio_vae_fp32.safetensors"
+    },
+    "_meta": {
+      "title": "Load H3 Audio VAE"
+    }
+  },
+  "5": {
+    "class_type": "CLIPLoader",
+    "inputs": {
+      "clip_name": "qwen3vl_32b_minimax_h3_int8_convrot.safetensors",
+      "type": "minimax",
+      "device": "default"
+    },
+    "_meta": {
+      "title": "Load H3 CLIP (Qwen3-VL-32B)"
+    }
+  },
+  "10": {
+    "class_type": "LoadImage",
+    "inputs": {
+      "image": "character_or_prop.png"
+    },
+    "_meta": {
+      "title": "Load Subject / Prop Reference"
+    }
+  },
+  "11": {
+    "class_type": "AshMoTVH3PromptBuilder",
+    "inputs": {
+      "mode": "Identity / Prop Lock (Content Heads)",
+      "scene_or_subject": "A cinematic medium tracking shot of the character walking across a rain-soaked neon Tokyo street at dusk, warm reflections on wet asphalt.",
+      "extra_instructions": "Shot on 35mm anamorphic film with dramatic moody chiaroscuro lighting.",
+      "enforce_no_photo": false
+    },
+    "_meta": {
+      "title": "Prompt Builder (Content-Head Identity Lock)"
+    }
+  },
+  "12": {
+    "class_type": "MiniMaxH3ReferenceToVideo",
+    "inputs": {
+      "clip": [
+        "5",
+        0
+      ],
+      "vae": [
+        "3",
+        0
+      ],
+      "audio_vae": [
+        "4",
+        0
+      ],
+      "prompt": [
+        "11",
+        0
+      ],
+      "width": 832,
+      "height": 480,
+      "length": 39,
+      "ref_image_size": "match"
+    },
+    "_meta": {
+      "title": "H3 Reference to Video (T2V)"
+    }
+  },
+  "20": {
+    "class_type": "AshMoTVH3StyleTokensSimple",
+    "inputs": {
+      "clip": [
+        "5",
+        0
+      ],
+      "style_image": [
+        "10",
+        0
+      ],
+      "positive": [
+        "12",
+        0
+      ],
+      "merge": "image tokens",
+      "placement": "before prompt",
+      "token_side": 448,
+      "style_start": 0.0
+    },
+    "_meta": {
+      "title": "AshMoTV H3 Style Tokens (Image Tokens)"
+    }
+  },
+  "30": {
+    "class_type": "AshMoTVH3SAHeadProfile",
+    "inputs": {
+      "polarity": "content (lock subject/prop, drop style)",
+      "head_profile": "h3_probe_avg.json",
+      "head_pic_gate_mode": "content_heads",
+      "head_pic_keep_frac": 0.45,
+      "head_pic_gate_text": true,
+      "head_stream_mode": "hard_top_k",
+      "head_stream_strength": 1.0,
+      "head_stream_keep_frac": 0.45,
+      "head_stream_preserve_share": true,
+      "head_stream_max_mult": 2.0,
+      "head_max_share": 0.55
+    },
+    "_meta": {
+      "title": "Head Profile (CONTENT Polarity = Identity Lock)"
+    }
+  },
+  "31": {
+    "class_type": "AshMoTVH3SharedAttentionSimple",
+    "inputs": {
+      "model": [
+        "2",
+        0
+      ],
+      "vae": [
+        "3",
+        0
+      ],
+      "style_image": [
+        "10",
+        0
+      ],
+      "style_prompt": [
+        "20",
+        1
+      ],
+      "width": 0,
+      "height": 0,
+      "fit": "keep aspect",
+      "ref_share_start": 0.22,
+      "ref_share_end": 0.25,
+      "high_scale_start": 0.8,
+      "high_scale_end": 0.9,
+      "low_scale_start": 0.6,
+      "low_scale_end": 0.7,
+      "ref_sigma_scale": 0.5,
+      "start_percent": 0.0,
+      "addons": [
+        "30",
+        0
+      ],
+      "blocks": "0-999",
+      "end_percent": 1.0
+    },
+    "_meta": {
+      "title": "AshMoTV H3 Shared Attention (Content Heads)"
+    }
+  },
+  "80": {
+    "class_type": "RandomNoise",
+    "inputs": {
+      "noise_seed": 42
+    },
+    "_meta": {
+      "title": "Noise"
+    }
+  },
+  "81": {
+    "class_type": "KSamplerSelect",
+    "inputs": {
+      "sampler_name": "res_multistep"
+    },
+    "_meta": {
+      "title": "Sampler"
+    }
+  },
+  "82": {
+    "class_type": "BasicScheduler",
+    "inputs": {
+      "model": [
+        "31",
+        0
+      ],
+      "scheduler": "simple",
+      "steps": 20,
+      "denoise": 1.0
+    },
+    "_meta": {
+      "title": "Scheduler"
+    }
+  },
+  "83": {
+    "class_type": "BasicGuider",
+    "inputs": {
+      "model": [
+        "31",
+        0
+      ],
+      "conditioning": [
+        "20",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "Guider"
+    }
+  },
+  "84": {
+    "class_type": "SamplerCustomAdvanced",
+    "inputs": {
+      "noise": [
+        "80",
+        0
+      ],
+      "guider": [
+        "83",
+        0
+      ],
+      "sampler": [
+        "81",
+        0
+      ],
+      "sigmas": [
+        "82",
+        0
+      ],
+      "latent_image": [
+        "12",
+        1
+      ]
+    },
+    "_meta": {
+      "title": "Sample Video"
+    }
+  },
+  "85": {
+    "class_type": "VAEDecode",
+    "inputs": {
+      "samples": [
+        "84",
+        0
+      ],
+      "vae": [
+        "3",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "Decode Video"
+    }
+  },
+  "86": {
+    "class_type": "VAEDecodeAudio",
+    "inputs": {
+      "samples": [
+        "84",
+        0
+      ],
+      "vae": [
+        "4",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "Decode Audio"
+    }
+  },
+  "87": {
+    "class_type": "VHS_VideoCombine",
+    "inputs": {
+      "images": [
+        "85",
+        0
+      ],
+      "audio": [
+        "86",
+        0
+      ],
+      "frame_rate": 24,
+      "loop_count": 0,
+      "filename_prefix": "ashmotv_h3/06_content_head_identity_lock",
+      "format": "video/h264-mp4",
+      "pix_fmt": "yuv420p",
+      "crf": 19,
+      "save_metadata": true,
+      "trim_to_audio": false,
+      "pingpong": false,
+      "save_output": true
+    },
+    "_meta": {
+      "title": "Save Video"
+    }
+  }
+}
